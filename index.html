@@ -257,6 +257,63 @@
     .feature-list li { margin: 10px 0; color: var(--navy); }
     .feature-list li::before { content: "✓"; color: #a27e40; font-weight: bold; margin-right: 10px; }
 
+
+
+    /* Director profile */
+    .director-section { background: #fff; }
+    .director-card {
+      display: grid;
+      grid-template-columns: minmax(280px, .9fr) 1.1fr;
+      gap: 46px;
+      align-items: center;
+      max-width: 1040px;
+      margin: auto;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .director-photo-wrap {
+      overflow: hidden;
+      border-radius: 9px;
+      background: var(--navy);
+      aspect-ratio: 4 / 5;
+      max-height: 570px;
+    }
+    .director-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .director-copy .eyebrow { color: #9b783c; }
+    .director-copy h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      margin: 8px 0 5px;
+    }
+    .director-role {
+      color: #9b783c;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    .director-copy p { color: var(--muted); margin-bottom: 16px; }
+    .director-signature {
+      border-left: 3px solid var(--gold);
+      padding: 8px 0 8px 16px;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-style: italic;
+      margin: 24px 0;
+    }
+    .brand-logo { width: 53px; height: 53px; object-fit: contain; }
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -446,7 +503,7 @@
       .nav-links.open { display: flex; }
       .menu-toggle { display: block; }
       .destinations, .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid, .director-card { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media(max-width: 560px) {
@@ -463,6 +520,8 @@
       .field.full { grid-column: auto; }
       .checker-box { padding: 23px 18px; }
       .about-visual { min-height: 260px; }
+      .director-card { padding: 16px; gap: 24px; }
+      .director-photo-wrap { max-height: 520px; }
       .whatsapp { right: 12px; bottom: 12px; }
     }
   </style>
@@ -480,7 +539,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Ayansh Overseas Consultancy home">
-        <img src="OClogo.png" alt="Ayansh Overseas Consultancy Logo" class="brand-logo">
+        <img src="assets/AOClogo.png" alt="Ayansh Overseas Consultancy Logo" class="brand-logo">
         <div class="brand-name">
           AYANSH
           <small>OVERSEAS CONSULTANCY</small>
@@ -492,6 +551,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#about">About Us</a>
+        <a href="#director">Director</a>
         <a href="#destinations">Destinations</a>
         <a href="#services">Services</a>
         <a href="#process">Our Process</a>
@@ -568,6 +628,46 @@
             <li>Pre-departure preparation</li>
           </ul>
           <a href="#contact" class="btn">Speak to Our Team</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="director-section" id="director">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Leadership</div>
+          <h2>Meet Our Director</h2>
+          <p>Leadership focused on clear guidance, student support and international education opportunities.</p>
+        </div>
+        <div class="director-card">
+          <div class="director-photo-wrap">
+            <img
+              class="director-photo"
+              src="assets/director-yashwanth.png"
+              alt="Yashwanth Kumar Basanapally, Director of Ayansh Overseas Consultancy"
+              loading="lazy"
+              decoding="async"
+              width="1248"
+              height="1248"
+            >
+          </div>
+          <div class="director-copy">
+            <div class="eyebrow">Director · Ayansh Overseas Consultancy</div>
+            <h2>Yashwanth Kumar Basanapally</h2>
+            <div class="director-role">Director</div>
+            <p>
+              Yashwanth leads Ayansh Overseas Consultancy with a focus on helping
+              students understand their international education options and plan
+              their application journey with confidence.
+            </p>
+            <p>
+              His approach centres on personalised support, clear communication
+              and practical guidance — from exploring courses and universities
+              to preparing application documents and understanding the next steps.
+            </p>
+            <div class="director-signature">“Your Future, Our Guidance!”</div>
+            <a class="btn" href="#contact">Connect with Our Team</a>
+          </div>
         </div>
       </div>
     </section>
@@ -841,6 +941,7 @@
           <h3>Quick Links</h3>
           <ul>
             <li><a href="#about">About Us</a></li>
+            <li><a href="#director">Meet Our Director</a></li>
             <li><a href="#destinations">Study Destinations</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#checker">Student Assessment</a></li>
