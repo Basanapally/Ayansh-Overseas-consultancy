@@ -1,0 +1,56 @@
+/*
+AYANSH WEBSITE FORM -> GOOGLE SHEETS
+1. Replace PASTE_PUBLIC_INTAKE_WEB_APP_URL with the deployed Intake Web App URL ending in /exec.
+2. Add this script AFTER the current website form script (before </body>).
+3. This listener saves both forms and leaves your existing WhatsApp submission behaviour in place.
+*/
+const AOC_INTAKE_URL = "https://script.google.com/macros/s/AKfycbwdVLoLbw0gv4jgnSVtPAIWGbLFLdcqvFecTxuFgitXIioMNdWrZO04s21Seg5sKk-Y/exec";
+
+(function () {
+  function sendLead(form, leadType) {
+    const fd = new FormData(form);
+    const get = (name, fallbackId) => {
+      const v = fd.get(name);
+      if (v !== null) return String(v);
+      const el = fallbackId ? document.getElementById(fallbackId) : null;
+      return el ? el.value : "";
+    };
+    const payload = {
+      leadType,
+      name: get("name", leadType === "Student Assessment" ? "studentName" : "contactName"),
+      phone: get("phone", leadType === "Student Assessment" ? "studentPhone" : "contactPhone"),
+      email: get("email", leadType === "Student Assessment" ? "studentEmail" : "contactEmail"),
+      nationality: get("nationality", "nationality"),
+      destination: get("destination", "destination"),
+      level: get("level", "level"),
+      intake: get("intake", "intake"),
+      qualification: get("qualification", "qualification"),
+      graduation: get("graduation", "graduation"),
+      english: get("english", "english"),
+      budget: get("budget", "budget"),
+      message: get("message", leadType === "Student Assessment" ? "message" : "contactMessage"),
+      source: "Website",
+      campaign: new URLSearchParams(location.search).get("utm_campaign") || "",
+      website: "" // honeypot; leave empty
+    };
+    if (!payload.name || !payload.phone) return;
+    // no-cors is used because Apps Script web apps do not provide browser CORS headers.
+    // The existing form handler still opens WhatsApp as before.
+    fetch(AOC_INTAKE_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: new URLSearchParams(payload)
+    }).catch(err => console.error("Ayansh lead save failed:", err));
+  }
+
+  const assessment = document.getElementById("assessmentForm");
+  if (assessment) assessment.addEventListener("submit", function () {
+    sendLead(this, "Student Assessment");
+  }, true);
+
+  const contact = document.getElementById("contactForm");
+  if (contact) contact.addEventListener("submit", function () {
+    sendLead(this, "Contact Enquiry");
+  }, true);
+})();
