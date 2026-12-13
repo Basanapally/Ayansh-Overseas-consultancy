@@ -625,7 +625,7 @@
           <p>Discover international study opportunities and explore the destination that matches your academic ambitions.</p>
         </div>
         <div class="destinations">
-          <a class="destination uk" href="#checker" data-destination="United Kingdom"><div><h3>United Kingdom</h3><p>Explore UK university opportunities →</p></div></a>
+          <a class="destination uk" href="masters-in-uk.html"><div><h3>United Kingdom</h3><p>Explore UK university opportunities →</p></div></a>
           <a class="destination australia" href="#checker" data-destination="Australia"><div><h3>Australia</h3><p>Discover Australian education →</p></div></a>
           <a class="destination canada" href="#checker" data-destination="Canada"><div><h3>Canada</h3><p>Explore Canadian institutions →</p></div></a>
           <a class="destination usa" href="#checker" data-destination="United States"><div><h3>United States</h3><p>Find programmes in the USA →</p></div></a>
@@ -1020,6 +1020,9 @@
         document.getElementById("destination").value = card.dataset.destination;
       });
     });
+
+    var requestedDestination = new URLSearchParams(window.location.search).get("destination");
+    if (requestedDestination) document.getElementById("destination").value = requestedDestination;
 
     document.getElementById("assessmentForm").addEventListener("submit", function(event) {
       event.preventDefault();
