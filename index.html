@@ -10,9 +10,9 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ayansh Overseas Consultancy provides guidance for international education, university applications and student visa documentation. Your Future, Our Guidance!">
+  <meta name="description" content="Ayansh Overseas Consultancy helps students from Telangana and Andhra Pradesh plan a master's in the UK and other destinations: course and university selection, applications and documentation guidance.">
   <meta name="theme-color" content="#101d3b">
-  <title>Ayansh Overseas Consultancy | Your Future, Our Guidance</title>
+  <title>UK Master's Guidance for Telangana & AP Students | Ayansh Overseas Consultancy</title>
 
   <style>
     :root {
@@ -530,6 +530,8 @@
       .director-photo-wrap { max-height: 520px; }
       .whatsapp { right: 12px; bottom: 12px; }
     }
+      section[id] { scroll-margin-top: 110px; }
+    @media(max-width:560px){ body{padding-bottom:64px;} .whatsapp{left:12px;right:12px;text-align:center;} }
   </style>
 </head>
 
@@ -602,12 +604,12 @@
           <p>Discover international study opportunities and explore the destination that matches your academic ambitions.</p>
         </div>
         <div class="destinations">
-          <a class="destination uk" href="#contact"><div><h3>United Kingdom</h3><p>Explore UK university opportunities →</p></div></a>
-          <a class="destination australia" href="#contact"><div><h3>Australia</h3><p>Discover Australian education →</p></div></a>
-          <a class="destination canada" href="#contact"><div><h3>Canada</h3><p>Explore Canadian institutions →</p></div></a>
-          <a class="destination usa" href="#contact"><div><h3>United States</h3><p>Find programmes in the USA →</p></div></a>
-          <a class="destination germany" href="#contact"><div><h3>Germany</h3><p>Explore German study options →</p></div></a>
-          <a class="destination ireland" href="#contact"><div><h3>Ireland</h3><p>Discover Irish universities →</p></div></a>
+          <a class="destination uk" href="#checker" data-destination="United Kingdom"><div><h3>United Kingdom</h3><p>Explore UK university opportunities →</p></div></a>
+          <a class="destination australia" href="#checker" data-destination="Australia"><div><h3>Australia</h3><p>Discover Australian education →</p></div></a>
+          <a class="destination canada" href="#checker" data-destination="Canada"><div><h3>Canada</h3><p>Explore Canadian institutions →</p></div></a>
+          <a class="destination usa" href="#checker" data-destination="United States"><div><h3>United States</h3><p>Find programmes in the USA →</p></div></a>
+          <a class="destination germany" href="#checker" data-destination="Germany"><div><h3>Germany</h3><p>Explore German study options →</p></div></a>
+          <a class="destination ireland" href="#checker" data-destination="Ireland"><div><h3>Ireland</h3><p>Discover Irish universities →</p></div></a>
         </div>
       </div>
     </section>
@@ -646,20 +648,8 @@
           <p>Leadership focused on clear guidance, student support and international education opportunities.</p>
         </div>
         <div class="director-card">
-          <
-<div class="director-photo-wrap">
-  <img
-    class="director-photo"
-    src="assets/Director image"
-    alt="Yashwanth Kumar Basanapally, Director of Ayansh Overseas Consultancy"
-    loading="lazy"
-    decoding="async"
-  >
-</div>
-
-              width="1248"
-              height="1248"
-            >
+          <div class="director-photo-wrap">
+            <img class="director-photo" src="assets/director.jpg" alt="Yashwanth Kumar Basanapally, Director of Ayansh Overseas Consultancy" width="1248" height="1248" loading="lazy" decoding="async">
           </div>
           <div class="director-copy">
             <div class="eyebrow">Director · Ayansh Overseas Consultancy</div>
@@ -798,9 +788,10 @@
               <div class="field">
                 <label for="intake">Preferred intake</label>
                 <select id="intake" name="intake">
-                  <option>September 2027</option>
+                  <option value="">Select intake</option>
                   <option>January 2027</option>
                   <option>May 2027</option>
+                  <option>September 2027</option>
                   <option>January 2028</option>
                   <option>September 2028</option>
                   <option>Not decided</option>
@@ -817,6 +808,7 @@
               <div class="field">
                 <label for="english">English test status</label>
                 <select id="english" name="english">
+                  <option value="">Select English test status</option>
                   <option>Not taken yet</option>
                   <option>IELTS completed</option>
                   <option>PTE completed</option>
@@ -828,11 +820,13 @@
               <div class="field">
                 <label for="budget">Annual tuition budget</label>
                 <select id="budget" name="budget">
+                  <option value="">Select budget</option>
                   <option>Not decided</option>
                   <option>Below £10,000</option>
                   <option>£10,000–£15,000</option>
                   <option>£15,000–£20,000</option>
-                  <option>Above £20,000</option>
+                  <option>£20,000–£25,000</option>
+                  <option>Above £25,000</option>
                 </select>
               </div>
               <div class="field full">
@@ -843,7 +837,7 @@
 
             <label class="consent">
               <input type="checkbox" id="consent" required>
-              <span>I agree that Ayansh Overseas Consultancy may contact me about this enquiry. I have read the privacy information.</span>
+              <span>I agree that Ayansh Overseas Consultancy may contact me about this enquiry. I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy information</a>.</span>
             </label>
 
             <button class="btn" type="submit">Submit Enquiry on WhatsApp</button>
@@ -907,6 +901,7 @@
             <p>We welcome enquiries from students and families exploring international study options.</p>
             <div class="contact-item"><strong>India WhatsApp</strong><a href="https://wa.me/919701718181">+91 97017 18181</a></div>
             <div class="contact-item"><strong>UK WhatsApp</strong><a href="https://wa.me/447366656656">+44 7366 656656</a></div>
+            <div class="contact-item"><strong>Instagram</strong><a href="https://www.instagram.com/ayanshoverseasconsultancy/" target="_blank" rel="noopener">@ayanshoverseasconsultancy</a></div>
             <div class="contact-item"><strong>Website</strong><a href="https://ayanshoverseasconsultancy.online/">ayanshoverseasconsultancy.online</a></div>
           </div>
 
@@ -964,6 +959,9 @@
             <li><a href="https://wa.me/919701718181">India: +91 97017 18181</a></li>
             <li><a href="https://wa.me/447366656656">UK: +44 7366 656656</a></li>
             <li><a href="https://ayanshoverseasconsultancy.online/">Official Website</a></li>
+            <li><a href="https://www.instagram.com/ayanshoverseasconsultancy/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
           </ul>
         </div>
       </div>
@@ -996,6 +994,12 @@
       window.open(url, "_blank", "noopener");
     }
 
+    document.querySelectorAll("[data-destination]").forEach(function(card) {
+      card.addEventListener("click", function() {
+        document.getElementById("destination").value = card.dataset.destination;
+      });
+    });
+
     document.getElementById("assessmentForm").addEventListener("submit", function(event) {
       event.preventDefault();
 
@@ -1014,11 +1018,11 @@
         "Nationality: " + (data.get("nationality") || "Not provided"),
         "Destination: " + data.get("destination"),
         "Study level: " + data.get("level"),
-        "Intake: " + data.get("intake"),
+        "Intake: " + (data.get("intake") || "Not provided"),
         "Qualification: " + (data.get("qualification") || "Not provided"),
         "Graduation year: " + (data.get("graduation") || "Not provided"),
-        "English test: " + data.get("english"),
-        "Tuition budget: " + data.get("budget"),
+        "English test: " + (data.get("english") || "Not provided"),
+        "Tuition budget: " + (data.get("budget") || "Not provided"),
         "Additional information: " + (data.get("message") || "None"),
         "",
         "Source: Website student profile assessment"
