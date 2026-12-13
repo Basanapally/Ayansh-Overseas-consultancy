@@ -824,6 +824,30 @@
                 <input id="qualification" name="qualification" placeholder="e.g. B.Com, B.Tech">
               </div>
               <div class="field">
+                <label for="cityState">City & state</label>
+                <input id="cityState" name="cityState" placeholder="e.g. Hyderabad, Telangana">
+              </div>
+              <div class="field">
+                <label for="courseInterest">Course interested in</label>
+                <input id="courseInterest" name="courseInterest" placeholder="e.g. MSc Data Science, MBA">
+              </div>
+              <div class="field">
+                <label for="percentage">Degree percentage / CGPA</label>
+                <input id="percentage" name="percentage" placeholder="e.g. 68% or 7.2 CGPA">
+              </div>
+              <div class="field">
+                <label for="backlogs">Backlogs</label>
+                <select id="backlogs" name="backlogs">
+                  <option value="">Select backlogs</option>
+                  <option>No backlogs</option>
+                  <option>1-5 cleared backlogs</option>
+                  <option>6-10 cleared backlogs</option>
+                  <option>More than 10 cleared backlogs</option>
+                  <option>Active backlog</option>
+                  <option>Not sure</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="graduation">Graduation year</label>
                 <input id="graduation" name="graduation" placeholder="e.g. 2024">
               </div>
@@ -1044,7 +1068,11 @@
         "Destination: " + data.get("destination"),
         "Study level: " + data.get("level"),
         "Intake: " + (data.get("intake") || "Not provided"),
+        "City & state: " + (data.get("cityState") || "Not provided"),
+        "Course interested in: " + (data.get("courseInterest") || "Not provided"),
         "Qualification: " + (data.get("qualification") || "Not provided"),
+        "Percentage / CGPA: " + (data.get("percentage") || "Not provided"),
+        "Backlogs: " + (data.get("backlogs") || "Not provided"),
         "Graduation year: " + (data.get("graduation") || "Not provided"),
         "English test: " + (data.get("english") || "Not provided"),
         "Tuition budget: " + (data.get("budget") || "Not provided"),
