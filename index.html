@@ -2,6 +2,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var ayanshConsent = null;
+  try { ayanshConsent = localStorage.getItem('ayansh_cookie_consent'); } catch(e) {}
+  gtag('consent', 'default', {
+    ad_storage: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    ad_user_data: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    ad_personalization: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    analytics_storage: ayanshConsent === 'accepted' ? 'granted' : 'denied'
+  });
+</script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J724SVC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -532,6 +544,15 @@
     }
       section[id] { scroll-margin-top: 110px; }
     @media(max-width:560px){ body{padding-bottom:64px;} .whatsapp{left:12px;right:auto;text-align:center;} }
+
+    .cookie-banner { position:fixed; left:50%; transform:translateX(-50%); bottom:84px; z-index:120; width:min(680px,calc(100% - 24px)); background:#101d3b; color:#fff; border-radius:16px; padding:18px; box-shadow:0 12px 36px rgba(0,0,0,.28); display:none; }
+    .cookie-banner.show { display:block; }
+    .cookie-banner p { margin:0 0 14px; line-height:1.55; font-size:14px; }
+    .cookie-banner a { color:#f3c96b; text-decoration:underline; }
+    .cookie-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .cookie-actions button { border:0; border-radius:999px; padding:11px 20px; font-weight:700; cursor:pointer; font-size:14px; }
+    .cookie-accept { background:#20bd65; color:#fff; }
+    .cookie-reject { background:#fff; color:#101d3b; }
   </style>
 </head>
 
@@ -1065,5 +1086,31 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p>We use cookies to improve your experience, understand website visits and measure our advertising. You can accept or reject non-essential cookies. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-accept" id="cookieAccept">Accept Cookies</button>
+      <button type="button" class="cookie-reject" id="cookieReject">Reject</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var banner = document.getElementById('cookieBanner');
+      var saved = null;
+      try { saved = localStorage.getItem('ayansh_cookie_consent'); } catch(e) {}
+      if (!saved) banner.classList.add('show');
+      function setConsent(value) {
+        try { localStorage.setItem('ayansh_cookie_consent', value); } catch(e) {}
+        var granted = value === 'accepted' ? 'granted' : 'denied';
+        if (window.gtag) {
+          gtag('consent', 'update', { ad_storage: granted, ad_user_data: granted, ad_personalization: granted, analytics_storage: granted });
+        }
+        banner.classList.remove('show');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function(){ setConsent('accepted'); });
+      document.getElementById('cookieReject').addEventListener('click', function(){ setConsent('rejected'); });
+    })();
+  </script>
 </body>
 </html>
