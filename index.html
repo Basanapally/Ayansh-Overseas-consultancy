@@ -907,23 +907,32 @@
     </section>
 
     
-<section id="testimonials" style="padding:70px 20px;background:#f8f6f0;">
+<section id="testimonials" style="padding:55px 20px;background:#f8f6f0;">
+  <style>
+    .ayansh-testimonial-slider{max-width:360px;margin:0 auto;overflow:hidden;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);background:#fff}
+    .ayansh-testimonial-track{display:flex;transition:transform .6s ease}
+    .ayansh-testimonial-slide{min-width:100%;margin:0}
+    .ayansh-testimonial-slide img{width:100%;height:auto;display:block}
+    .ayansh-testimonial-slide figcaption{padding:12px;color:#071a3a;font-size:15px}
+    .ayansh-testimonial-dots{text-align:center;margin-top:12px}
+    .ayansh-testimonial-dot{width:9px;height:9px;border-radius:50%;border:0;margin:0 4px;background:#c9b37a;cursor:pointer;padding:0}
+    .ayansh-testimonial-dot.active{background:#071a3a}
+  </style>
   <div style="max-width:1100px;margin:0 auto;text-align:center;">
     <h2 style="color:#071a3a;margin-bottom:10px;">Student Testimonials</h2>
-    <p style="color:#444;margin-bottom:30px;">Visa success stories from Ayansh students.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
-      <figure style="margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12);">
-        <img src="assets/testimonial-ravindra-tanniru.jpg" alt="Ravindra Tanniru, visa approved for Birmingham City University, UK" style="width:100%;height:auto;display:block;" loading="lazy">
-        <figcaption style="padding:16px;color:#071a3a;"><strong>Ravindra Tanniru</strong><br>Visa Approved — Birmingham City University, UK</figcaption>
-      </figure>
-      <figure style="margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12);">
-        <img src="assets/testimonial-vikram-patel.jpg" alt="Vikram Patel, visa approved for Birmingham City University, UK" style="width:100%;height:auto;display:block;" loading="lazy">
-        <figcaption style="padding:16px;color:#071a3a;"><strong>Vikram Patel</strong><br>Visa Approved — Birmingham City University, UK</figcaption>
-      </figure>
+    <p style="color:#444;margin-bottom:24px;">Visa success stories from Ayansh students.</p>
+    <div class="ayansh-testimonial-slider" aria-label="Student testimonials slideshow">
+      <div class="ayansh-testimonial-track" id="ayanshTestimonialTrack">
+        <figure class="ayansh-testimonial-slide"><img src="assets/testimonial-ravindra-tanniru.jpg" alt="Ravindra Tanniru, visa approved for Birmingham City University, UK" loading="lazy"><figcaption><strong>Ravindra Tanniru</strong><br>Visa Approved — Birmingham City University, UK</figcaption></figure>
+        <figure class="ayansh-testimonial-slide"><img src="assets/testimonial-vikram-patel.jpg" alt="Vikram Patel, visa approved for Birmingham City University, UK" loading="lazy"><figcaption><strong>Vikram Patel</strong><br>Visa Approved — Birmingham City University, UK</figcaption></figure>
+      </div>
     </div>
+    <div class="ayansh-testimonial-dots" id="ayanshTestimonialDots"></div>
   </div>
+  <script>
+    (function(){var track=document.getElementById('ayanshTestimonialTrack');if(!track)return;var slides=track.children.length;var dots=document.getElementById('ayanshTestimonialDots');var i=0;function show(n){i=(n+slides)%slides;track.style.transform='translateX(-'+(i*100)+'%)';for(var j=0;j<dots.children.length;j++){dots.children[j].className='ayansh-testimonial-dot'+(j===i?' active':'');}}for(var k=0;k<slides;k++){(function(n){var b=document.createElement('button');b.className='ayansh-testimonial-dot';b.setAttribute('aria-label','Show testimonial '+(n+1));b.onclick=function(){show(n);};dots.appendChild(b);})(k);}show(0);setInterval(function(){show(i+1);},3500);})();
+  </script>
 </section>
-
 <section id="google-reviews">
       <div class="container">
         <div class="section-heading">
