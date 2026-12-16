@@ -1,7 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var ayanshConsent = null;
+  try { ayanshConsent = localStorage.getItem('ayansh_cookie_consent'); } catch(e) {}
+  gtag('consent', 'default', {
+    ad_storage: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    ad_user_data: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    ad_personalization: ayanshConsent === 'accepted' ? 'granted' : 'denied',
+    analytics_storage: ayanshConsent === 'accepted' ? 'granted' : 'denied'
+  });
+</script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J724SVC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Master's in UK for Telangana & Andhra Pradesh Students | Ayansh Overseas Consultancy</title>
 <meta name="description" content="Plan a master's in the UK from Telangana or Andhra Pradesh: fees, living costs, IELTS, backlogs, study gaps, loans, intakes, CAS, student visa funds and Graduate visa guidance.">
@@ -28,6 +46,15 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:13px;bor
 footer{background:#0b1530;color:#dbe3f2;padding:34px 0}footer a{color:#f3c96b}
 .whatsapp{position:fixed;left:16px;bottom:16px;z-index:90;background:var(--green);color:#fff;border-radius:999px;padding:13px 19px;font-weight:700;text-decoration:none;box-shadow:0 5px 20px rgba(0,0,0,.2)}
 @media(max-width:640px){.hero{padding:48px 0}.card,.cta{padding:22px}table{font-size:14px}}
+
+.cookie-banner { position:fixed; left:50%; transform:translateX(-50%); bottom:84px; z-index:120; width:min(680px,calc(100% - 24px)); background:#101d3b; color:#fff; border-radius:16px; padding:18px; box-shadow:0 12px 36px rgba(0,0,0,.28); display:none; }
+.cookie-banner.show { display:block; }
+.cookie-banner p { margin:0 0 14px; line-height:1.55; font-size:14px; }
+.cookie-banner a { color:#f3c96b; text-decoration:underline; }
+.cookie-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.cookie-actions button { border:0; border-radius:999px; padding:11px 20px; font-weight:700; cursor:pointer; font-size:14px; }
+.cookie-accept { background:#20bd65; color:#fff; }
+.cookie-reject { background:#fff; color:#101d3b; }
 </style>
 </head>
 <body>
@@ -102,5 +129,30 @@ footer{background:#0b1530;color:#dbe3f2;padding:34px 0}footer a{color:#f3c96b}
 </div></section>
 <footer><div class="container"><p>Ayansh Overseas Consultancy · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="https://www.instagram.com/ayanshoverseasconsultancy/">Instagram</a></p><p class="small" style="color:#aeb9cf">General education guidance only. Regulated immigration advice must be obtained from an appropriately authorised professional.</p></div></footer>
 <a class="whatsapp" href="https://wa.me/919701718181">WhatsApp Us</a>
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p>We use cookies to improve your experience, understand website visits and measure our advertising. You can accept or reject non-essential cookies. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-accept" id="cookieAccept">Accept Cookies</button>
+      <button type="button" class="cookie-reject" id="cookieReject">Reject</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var banner = document.getElementById('cookieBanner');
+      var saved = null;
+      try { saved = localStorage.getItem('ayansh_cookie_consent'); } catch(e) {}
+      if (!saved) banner.classList.add('show');
+      function setConsent(value) {
+        try { localStorage.setItem('ayansh_cookie_consent', value); } catch(e) {}
+        var granted = value === 'accepted' ? 'granted' : 'denied';
+        if (window.gtag) {
+          gtag('consent', 'update', { ad_storage: granted, ad_user_data: granted, ad_personalization: granted, analytics_storage: granted });
+        }
+        banner.classList.remove('show');
+      }
+      document.getElementById('cookieAccept').addEventListener('click', function(){ setConsent('accepted'); });
+      document.getElementById('cookieReject').addEventListener('click', function(){ setConsent('rejected'); });
+    })();
+  </script>
 </body>
 </html>
