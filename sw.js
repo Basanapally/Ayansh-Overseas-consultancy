@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ayansh-pwa-v2';
+const CACHE_NAME = 'ayansh-pwa-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   '/privacy.html',
   '/terms.html',
   '/manifest.webmanifest',
-  '/pwa.js',
+  '/pwa.js', '/student.html', '/student.js',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
   '/assets/icons/icon-maskable-512.png',
