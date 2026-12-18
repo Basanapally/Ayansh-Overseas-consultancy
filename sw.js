@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ayansh-pwa-v1';
+const CACHE_NAME = 'ayansh-pwa-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
