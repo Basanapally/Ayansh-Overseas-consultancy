@@ -67,12 +67,12 @@
   var QUICK = [
     { icon: '\u2302', label: 'Home', href: '/' },
     { icon: '\uD83C\uDDEC\uD83C\uDDE7', label: "UK Master's", href: '/masters-in-uk.html' },
-    { icon: '\u2713', label: 'Assessment', href: '/#checker' },
+    { icon: '\u2713', label: 'Student', href: '/student.html' },
     { icon: '\uD83D\uDCAC', label: 'WhatsApp', href: WHATSAPP },
     { icon: '\u2630', label: 'More', action: 'more' }
   ];
   var MORE = [
-    { icon: '\uD83D\uDCF1', label: 'Install Ayansh app', action: 'install' },
+    { icon: '\uD83D\uDCF1', label: 'Student login / my application', href: '/student.html' }, { icon: '📱', label: 'Install Ayansh app', action: 'install' },
     { icon: '\uD83D\uDCAC', label: 'Chat on WhatsApp', href: WHATSAPP },
     { icon: '\u260E', label: 'Call India: +91 97017 18181', href: 'tel:+919701718181' },
     { icon: '\u260E', label: 'Call UK: +44 7366 656656', href: 'tel:+447366656656' },
