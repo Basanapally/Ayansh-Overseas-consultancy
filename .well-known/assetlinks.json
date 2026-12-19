@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.ayanshoverseasconsultancy.twa",
+      "sha256_cert_fingerprints": [
+        "48:C2:20:0B:6B:51:BD:65:42:1E:0F:16:7A:EE:EB:95:16:D7:31:D7:F2:7C:8A:B2:D0:79:C0:75:12:2B:E5:C1"
+      ]
+    }
+  }
+]
