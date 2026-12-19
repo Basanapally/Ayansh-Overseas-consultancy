@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AOC Management Dashboard</title>
+  <link rel="stylesheet" href="management.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">AOC</div>
+      <div>
+        <h1>AOC Management</h1>
+        <div class="subtitle">Ayansh Overseas Consultancy — student documents &amp; status</div>
+      </div>
+    </div>
+    <div id="userBox" class="userbox hidden">
+      <span id="roleBadge" class="badge"></span>
+      <span id="ownEmail" class="own-email"></span>
+      <button id="logoutBtn" class="btn btn-red" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authView" class="login-wrap">
+      <div class="card">
+        <h2>Staff login</h2>
+        <p class="muted">Only approved AOC Boss / Staff emails can open student documents.</p>
+        <div id="authMessage"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Approved email</label>
+            <input id="loginEmail" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Login</button>
+            <button id="forgotBtn" class="btn btn-light" type="button">Forgot password</button>
+          </div>
+        </form>
+
+        <hr>
+        <h3>First time with an approved email?</h3>
+        <p class="muted">Create the account with the same approved email, confirm it from your inbox, then login. A non-approved email will be blocked.</p>
+        <form id="signupForm">
+          <div class="field">
+            <label for="signupEmail">Approved email</label>
+            <input id="signupEmail" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="signupPassword">Create password</label>
+            <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="actions">
+            <button class="btn btn-gold" type="submit">Create staff account</button>
+          </div>
+        </form>
+
+        <form id="recoveryForm" class="hidden">
+          <h3>Set a new password</h3>
+          <div class="field">
+            <label for="recoveryPassword">New password</label>
+            <input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Save new password</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="blockedView" class="login-wrap hidden">
+      <div class="card">
+        <h2>Access not approved</h2>
+        <p>This email is not on the AOC management access list. Ask the Boss to add it in Access settings.</p>
+        <p><strong id="blockedEmail"></strong></p>
+        <div class="actions">
+          <button id="blockedLogoutBtn" class="btn btn-red" type="button">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="wrap hidden">
+      <div id="dashMessage"></div>
+      <div class="stats" aria-label="Student summary">
+        <div class="stat"><strong id="statStudents">0</strong>Students</div>
+        <div class="stat"><strong id="statDocsNeeded">0</strong>Documents needed</div>
+        <div class="stat"><strong id="statWaitingReview">0</strong>Documents waiting review</div>
+        <div class="stat"><strong id="statEnrolled">0</strong>Enrolled</div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="field">
+            <label for="searchInput">Search student</label>
+            <input id="searchInput" type="search" placeholder="Name, email, mobile, course or destination">
+          </div>
+          <div class="field">
+            <label for="statusFilter">Application status</label>
+            <select id="statusFilter"></select>
+          </div>
+          <button id="refreshBtn" class="btn btn-light" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="card">
+          <h2>Students</h2>
+          <div id="studentList" class="student-list"></div>
+        </div>
+
+        <div class="card" id="detailCard">
+          <h2>Student details</h2>
+          <div id="studentDetail" class="empty">Select a student to see documents and status.</div>
+        </div>
+      </div>
+
+      <div id="accessCard" class="card hidden">
+        <h2>Access settings</h2>
+        <p class="muted">Boss only. Add approved emails, choose Boss or Staff, then Save. Staff can view/download documents and update status. Only Boss can change access.</p>
+        <div id="accessMessage"></div>
+        <div id="staffRows"></div>
+        <div class="actions">
+          <button id="addStaffBtn" class="btn btn-gold" type="button">+ Add more</button>
+          <button id="saveStaffBtn" class="btn btn-primary" type="button">Save access</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Private AOC management area. Student documents are sensitive — download only when needed.</footer>
+  <script src="management-logic.js"></script>
+  <script src="management.js"></script>
+</body>
+</html>
