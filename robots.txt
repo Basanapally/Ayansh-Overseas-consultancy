@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /management.html
 
 Sitemap: https://ayanshoverseasconsultancy.online/sitemap.xml
+
+
+
