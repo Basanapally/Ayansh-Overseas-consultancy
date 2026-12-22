@@ -40,7 +40,7 @@
     installButton = null;
   }
 
-  function showInstallButton() {
+  function showInstallButton() { return; /* Install prompts hidden for now */
     if (installButton || isInstalled() || !deferredPrompt || isSmallScreen()) return;
     installButton = document.createElement('button');
     installButton.type = 'button';
@@ -72,7 +72,7 @@
     { icon: '\u2630', label: 'More', action: 'more' }
   ];
   var MORE = [
-    { icon: '\uD83D\uDCF1', label: 'Student login / my application', href: '/student.html' }, { icon: '📱', label: 'Install Ayansh app', action: 'install' },
+    { icon: '\uD83D\uDCF1', label: 'Student login / my application', href: '/student.html' },
     { icon: '\uD83D\uDCAC', label: 'Chat on WhatsApp', href: WHATSAPP },
     { icon: '\u260E', label: 'Call India: +91 97017 18181', href: 'tel:+919701718181' },
     { icon: '\u260E', label: 'Call UK: +44 7366 656656', href: 'tel:+447366656656' },
