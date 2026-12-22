@@ -16,7 +16,7 @@
 UK study guidance, student account, documents and application tracking.
 
 ## Full description
-Ayansh Overseas Consultancy helps students from Telangana and Andhra Pradesh plan their Master's study in the UK with clear, step-by-step guidance.
+Ayansh Overseas Consultancy helps students across India plan their Master's study in the UK with clear, step-by-step guidance.
 
 With the Ayansh app you can:
 - Learn about Master's study in the UK in simple English
