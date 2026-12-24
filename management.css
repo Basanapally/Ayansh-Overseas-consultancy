@@ -2,7 +2,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
 a{color:var(--navy2);font-weight:700}button,input,select,textarea{font:inherit}
 .topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;gap:14px;align-items:center}.logo{width:58px;height:58px;border-radius:16px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:22px}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:64px;height:64px;flex:none;border-radius:16px;border:2px solid var(--gold);background:#0a2233;object-fit:contain;object-position:center}.login-logo{display:block;width:150px;height:150px;max-width:100%;margin:0 auto 16px;border-radius:20px;border:2px solid var(--gold);background:#0a2233;object-fit:contain;object-position:center}
 h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:23px}h3{margin:18px 0 8px;font-size:19px}.subtitle{color:#dbe5ff;margin-top:2px}
 .userbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.badge{background:var(--gold-light);color:#6b4e00;border:1px solid var(--gold);padding:5px 10px;border-radius:999px;font-weight:800}.own-email{color:#fff;font-weight:700;word-break:break-all}
 .wrap{max-width:1280px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(16,29,59,.07);margin-bottom:18px}
