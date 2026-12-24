@@ -2,135 +2,27 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Login | Ayansh Overseas Consultancy</title>
-<meta name="description" content="Create your Ayansh student account, upload documents securely and track your application status.">
-<meta name="theme-color" content="#101d3b">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ayansh">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Student App | Ayansh Overseas Consultancy</title>
+<meta name="description" content="Ayansh students login only through the AOC app. Download the app to track your application and upload documents.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#16233f}
-header{background:#101d3b;color:#fff;padding:18px 20px}header a{color:#fff;text-decoration:none;font-weight:700}
-main{max-width:920px;margin:0 auto;padding:22px 16px 110px}h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:0 0 12px}
-.card{background:#fff;border:1px solid #e2e6ef;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 28px rgba(16,29,59,.07)}
-label{display:block;font-weight:650;margin:14px 0 6px}input,select{width:100%;padding:14px;border:1px solid #c9d2e3;border-radius:12px;font-size:16px;background:#fff}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;background:#101d3b;color:#fff;font-weight:750;font-size:16px;cursor:pointer;text-decoration:none;margin-top:16px}
-button.secondary{background:#eef1f7;color:#101d3b}button:disabled{opacity:.55;cursor:wait}
-.tabs{display:flex;gap:8px}.tabs button{flex:1;background:#eef1f7;color:#101d3b}.tabs button.active{background:#101d3b;color:#fff}
-.muted{color:#5a6a86}.message{padding:13px 15px;border-radius:12px;margin:14px 0;display:none}.message.show{display:block}.message.ok{background:#e8f7ee;color:#14532d}.message.err{background:#fdecec;color:#7f1d1d}.message.info{background:#eaf0ff;color:#1e3a8a}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-.pill{display:inline-block;padding:5px 11px;border-radius:999px;background:#fff3d6;color:#7a5200;font-weight:750;font-size:13px}
-.row{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #edf0f6;padding:13px 0}.row:first-of-type{border-top:0}
-.small{font-size:13px}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.steps{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.step{padding:7px 10px;border-radius:999px;background:#eef1f7;color:#5a6a86;font-size:13px;font-weight:650}.step.done{background:#101d3b;color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#12365e,#041c28 65%);color:#fff;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{max-width:520px;width:100%;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.55);border-radius:24px;padding:32px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+img{width:180px;height:180px;object-fit:contain;background:#041c28}
+h1{color:#f3d27a;margin:18px 0 10px}p{line-height:1.6;color:#eef3f7}
+.btn{display:block;margin:22px auto 12px;padding:16px 22px;border-radius:999px;background:linear-gradient(135deg,#f3d27a,#c9971c);color:#041c28;font-weight:700;text-decoration:none}
+a{color:#f3d27a}
 </style>
 </head>
 <body>
-<header><a href="/">Ayansh Overseas Consultancy</a></header>
-<main>
-  <h1>Student account</h1>
-  <p class="muted">Create your account, upload documents securely and track your application status in one place.</p>
-  <div id="message" class="message" role="status" aria-live="polite"></div>
-
-  <section id="authCard" class="card">
-    <div class="tabs" role="tablist">
-      <button id="loginTab" type="button" class="active">Login</button>
-      <button id="signupTab" type="button">Create account</button>
-    </div>
-
-    <form id="loginForm">
-      <label for="loginEmail">Email</label>
-      <input id="loginEmail" type="email" autocomplete="email" required>
-      <label for="loginPassword">Password</label>
-      <input id="loginPassword" type="password" autocomplete="current-password" required>
-      <button type="submit">Login</button>
-      <button id="forgotButton" type="button" class="secondary">Forgot password?</button>
-    </form>
-
-    <form id="signupForm" class="hidden">
-      <label for="signupName">Full name</label>
-      <input id="signupName" type="text" autocomplete="name" required>
-      <label for="signupMobile">Mobile number</label>
-      <input id="signupMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required>
-      <label for="signupEmail">Email</label>
-      <input id="signupEmail" type="email" autocomplete="email" required>
-      <label for="signupPassword">Create password</label>
-      <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
-      <p class="muted small">Use at least 8 characters. We will email you a confirmation link before your first login.</p>
-      <button type="submit">Create my account</button>
-    </form>
-
-    <form id="resetForm" class="hidden">
-      <h2>Set a new password</h2>
-      <label for="newPassword">New password</label>
-      <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
-      <button type="submit">Save new password</button>
-    </form>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <div class="card top">
-      <div><h2 id="welcome">Welcome</h2><p id="profileSummary" class="muted"></p></div>
-      <button id="signOutButton" type="button" class="secondary">Sign out</button>
-    </div>
-
-    <div class="grid">
-      <section class="card">
-        <h2>My application status</h2>
-        <div id="applicationStatus"><p class="muted">Loading your application...</p></div>
-        <form id="applicationForm">
-          <label for="destination">Destination</label>
-          <select id="destination"><option>United Kingdom</option><option>Ireland</option><option>Germany</option><option>Canada</option><option>Australia</option><option>United States</option><option>Other</option></select>
-          <label for="course">Course you want</label>
-          <input id="course" type="text" placeholder="Example: MSc Data Science" required>
-          <label for="intake">Intake</label>
-          <input id="intake" type="text" placeholder="Example: September 2027" required>
-          <button type="submit">Submit application</button>
-        </form>
-      </section>
-
-      <section class="card">
-        <h2>Upload documents</h2>
-        <p class="muted small">PDF, JPG, PNG or WebP. Maximum 10 MB per file. Documents are private to your account.</p>
-        <form id="documentForm">
-          <label for="documentType">Document type</label>
-          <select id="documentType">
-            <option value="passport">Passport</option>
-            <option value="transcript">Transcripts / marksheets</option>
-            <option value="degree_certificate">Degree certificate</option>
-            <option value="english_test">English test (IELTS / PTE)</option>
-            <option value="cv">CV</option>
-            <option value="statement_of_purpose">Statement of purpose</option>
-            <option value="financial">Financial documents</option>
-            <option value="other">Other</option>
-          </select>
-          <label for="documentFile">Choose file</label>
-          <input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required>
-          <button type="submit">Upload securely</button>
-        </form>
-        <div id="documentList"></div>
-      </section>
-    </div>
-
-    <section class="card">
-      <h2>My details</h2>
-      <form id="profileForm">
-        <label for="profileName">Full name</label>
-        <input id="profileName" type="text" autocomplete="name" required>
-        <label for="profileMobile">Mobile number</label>
-        <input id="profileMobile" type="tel" autocomplete="tel" inputmode="tel" required>
-        <button type="submit">Save details</button>
-      </form>
-      <p class="muted small">Need help? <a href="https://wa.me/919701718181">Chat on WhatsApp</a> or call <a href="tel:+919701718181">+91 97017 18181</a>.</p>
-    </section>
-  </section>
+<main class="card">
+<img src="/ayansh-logo.jpg" alt="Ayansh Overseas Consultancy Logo">
+<h1>Student Login is App Only</h1>
+<p>Students can login only through the AOC app. There is no student website login.</p>
+<p>Download the app to create your account, upload documents and track your application live.</p>
+<a class="btn" href="/downloads/Ayansh.apk">Download AOC App</a>
+<p>Need help? WhatsApp <a href="https://wa.me/919701718181">+91 97017 18181</a> or <a href="https://wa.me/447366656656">+44 7366 656656</a></p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/student.js" defer></script>
-<script src="/pwa.js" defer></script>
 </body>
 </html>

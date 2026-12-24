@@ -10,7 +10,9 @@
   "background_color": "#101d3b",
   "theme_color": "#101d3b",
   "lang": "en-GB",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",
@@ -31,20 +33,45 @@
       "purpose": "maskable"
     }
   ],
-  "shortcuts": [ { "name": "Student login", "short_name": "Student", "description": "Login, upload documents and track your application", "url": "/student.html", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }, { "name": "Free assessment", "short_name": "Assessment", "description": "Start your free student assessment", "url": "/#checker", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+  "shortcuts": [
+    {
+      "name": "Free assessment",
+      "short_name": "Assessment",
+      "description": "Start your free student assessment",
+      "url": "/#checker",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
     {
       "name": "Master's in the UK",
       "short_name": "UK Master's",
       "description": "Explore UK Master's guidance",
       "url": "/masters-in-uk.html",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Meet our director",
       "short_name": "Director",
       "description": "Meet the director of Ayansh Overseas Consultancy",
       "url": "/#director",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
