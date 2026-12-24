@@ -40,6 +40,50 @@
     requested: 'Requested'
   };
 
+  const LEAD_SOURCES = ['Website','WhatsApp','Instagram','Facebook','Phone Call','Walk-in'];
+  const LEAD_STATUSES = ['New Lead','Contacted','No Response','Interested','Started','Not Converting'];
+  function normalizePhone(v){let d=String(v||'').replace(/\D/g,''); if(d.length===10)d='91'+d; return d;}
+  function validateLead(lead){
+    const errors=[]; const name=String(lead?.full_name||'').trim(); const phone=normalizePhone(lead?.phone);
+    if(!name)errors.push('Enter lead name.');
+    if(phone.length<10||phone.length>15)errors.push('Enter a valid phone / WhatsApp number.');
+    if(!LEAD_SOURCES.includes(lead?.source))errors.push('Choose lead source.');
+    if(lead?.email && !isValidEmail(lead.email))errors.push('Enter a valid email or leave blank.');
+    return errors;
+  }
+  function leadPayload(input, createdBy){
+    return {full_name:String(input.full_name||'').trim(),phone:normalizePhone(input.phone),
+      email:normalizeEmail(input.email)||null,source:input.source,
+      interest:String(input.interest||'').trim()||null,notes:String(input.notes||'').trim()||null,
+      status:LEAD_STATUSES.includes(input.status)?input.status:'New Lead',
+      follow_up_date:input.follow_up_date||null,created_by:createdBy||null};
+  }
+  function isDuplicateLead(leads, phone){const n=normalizePhone(phone);return (leads||[]).some(l=>normalizePhone(l.phone)===n);}
+  function filterLeads(leads, query, source){
+    const needle=String(query||'').trim().toLowerCase();
+    return (leads||[]).filter(l=>{
+      if(source&&source!=='all'&&l.source!==source)return false;
+      if(!needle)return true;
+      return [l.full_name,l.phone,l.email,l.source,l.interest,l.status,l.notes].join(' ').toLowerCase().includes(needle);
+    });
+  }
+  function parseLeadCsv(text, defaultSource='WhatsApp'){
+    const lines=String(text||'').split(/\r?\n/).filter(l=>l.trim()); if(!lines.length)return[];
+    const split=(line)=>line.split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+    let start=0; let idx={full_name:0,phone:1,email:2,source:3,interest:4,notes:5};
+    const head=split(lines[0]).map(h=>h.toLowerCase());
+    if(head.some(h=>['name','full_name','phone','mobile','whatsapp'].includes(h))){
+      start=1; idx={full_name:head.findIndex(h=>['name','full_name'].includes(h)),
+        phone:head.findIndex(h=>['phone','mobile','whatsapp','number'].includes(h)),
+        email:head.indexOf('email'),source:head.indexOf('source'),
+        interest:head.findIndex(h=>['interest','course'].includes(h)),notes:head.indexOf('notes')};
+    }
+    return lines.slice(start).map(line=>{const c=split(line);const get=i=>i>=0?(c[i]||''):'';
+      const src=LEAD_SOURCES.find(x=>x.toLowerCase()===get(idx.source).toLowerCase())||defaultSource;
+      return {full_name:get(idx.full_name),phone:get(idx.phone),email:get(idx.email),source:src,interest:get(idx.interest),notes:get(idx.notes)};})
+      .filter(l=>l.full_name&&normalizePhone(l.phone).length>=10);
+  }
+  function whatsappLink(phone){const n=normalizePhone(phone);return n?`https://wa.me/${n}`:'';}
   function normalizeEmail(value) {
     return String(value || '').trim().toLowerCase();
   }
@@ -173,6 +217,8 @@
     missingRequestNote,
     documentRequestPayload,
     notificationPayload,
-    emailOutboxPayload
+    emailOutboxPayload,
+    LEAD_SOURCES, LEAD_STATUSES, normalizePhone, validateLead, leadPayload,
+    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink
   };
 });

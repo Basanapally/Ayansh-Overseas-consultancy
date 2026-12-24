@@ -15,7 +15,8 @@ const state = {
   students: [],
   selectedId: null,
   staffRows: [],
-  originalStaffEmails: []
+  originalStaffEmails: [],
+  leads: []
 };
 
 const $ = (id) => document.getElementById(id);
@@ -140,6 +141,7 @@ async function loadDashboard() {
   }
   renderStats();
   renderStudents();
+  loadLeads();
   renderDetail();
   message('dashMessage', '');
 }
@@ -486,6 +488,85 @@ function handleRecoveryHash() {
   return true;
 }
 
+// ---- Leads (manual + import; website leads also land here via webhook) ----
+async function loadLeads() {
+  try {
+    state.leads = await api('/rest/v1/leads?select=*&order=created_at.desc&limit=500') || [];
+    renderLeads();
+  } catch (error) {
+    $('leadList').innerHTML = '<div class="empty">Leads table not ready yet — run supabase/aoc-leads.sql in Supabase SQL Editor once.</div>';
+  }
+}
+function renderLeads() {
+  const leads = Logic.filterLeads(state.leads || [], $('leadSearch').value, $('leadSourceFilter').value);
+  const today = new Date().toISOString().slice(0, 10);
+  if (!leads.length) { $('leadList').innerHTML = '<div class="empty">No leads found. Add the first WhatsApp / call lead above.</div>'; return; }
+  $('leadList').innerHTML = leads.map((l) => {
+    const overdue = l.follow_up_date && l.follow_up_date <= today && !['Started','Not Converting'].includes(l.status);
+    const statusOptions = Logic.LEAD_STATUSES.map((st) =>
+      `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('');
+    return `<div class="student ${overdue ? 'lead-overdue' : ''}">
+      <div class="student-name">${esc(l.full_name)} <span class="pill pill-gold">${esc(l.source)}</span>${overdue ? '<span class="pill pill-red">Follow up today</span>' : ''}</div>
+      <div class="muted small">${esc(l.phone)}${l.email ? ` • ${esc(l.email)}` : ''} • ${esc(formatDate(l.created_at))}</div>
+      <div>${esc([l.interest, l.notes].filter(Boolean).join(' — '))}</div>
+      <div class="doc-actions">
+        <a class="btn btn-green" target="_blank" rel="noopener" href="${esc(Logic.whatsappLink(l.phone))}">WhatsApp</a>
+        <a class="btn btn-light" href="tel:+${esc(Logic.normalizePhone(l.phone))}">Call</a>
+        <select data-lead-status="${esc(l.id)}" aria-label="Lead status" style="flex:1 1 160px">${statusOptions}</select>
+      </div></div>`;
+  }).join('');
+  document.querySelectorAll('[data-lead-status]').forEach((sel) => sel.addEventListener('change', async () => {
+    try {
+      await api(`/rest/v1/leads?id=eq.${encodeURIComponent(sel.dataset.leadStatus)}`, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ status: sel.value, updated_at: new Date().toISOString() }) });
+      message('leadMessage', 'Lead status saved.', 'ok'); await loadLeads();
+    } catch (e) { message('leadMessage', friendlyError(e), 'error'); }
+  }));
+}
+async function addLead(event) {
+  event.preventDefault();
+  const input = { full_name: $('leadName').value, phone: $('leadPhone').value, source: $('leadSource').value,
+    email: $('leadEmail').value, interest: $('leadInterest').value, notes: $('leadNotes').value,
+    follow_up_date: $('leadFollowUp').value || null };
+  const errors = Logic.validateLead(input);
+  if (errors.length) { message('leadMessage', errors.join(' '), 'error'); return; }
+  if (Logic.isDuplicateLead(state.leads, input.phone) &&
+      !confirm('This phone number is already in leads. Add again?')) return;
+  try {
+    await api('/rest/v1/leads', { method: 'POST', headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify(Logic.leadPayload(input, sessionEmail())) });
+    event.target.reset(); initLeadControls();
+    message('leadMessage', 'Lead added. Follow up from the list below.', 'ok');
+    await loadLeads();
+  } catch (e) { message('leadMessage', `Lead not saved — run supabase/aoc-leads.sql first. ${friendlyError(e)}`, 'error'); }
+}
+async function importLeads() {
+  const rows = Logic.parseLeadCsv($('leadCsv').value, $('leadSource').value || 'WhatsApp')
+    .filter((r) => !Logic.isDuplicateLead(state.leads, r.phone));
+  if (!rows.length) { message('leadMessage', 'No new valid CSV leads found (duplicates skipped).', 'error'); return; }
+  try {
+    await api('/rest/v1/leads', { method: 'POST', headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify(rows.map((r) => Logic.leadPayload(r, sessionEmail()))) });
+    $('leadCsv').value = '';
+    message('leadMessage', `${rows.length} lead(s) imported. Duplicates were skipped.`, 'ok');
+    await loadLeads();
+  } catch (e) { message('leadMessage', friendlyError(e), 'error'); }
+}
+function exportLeads() {
+  const head = 'name,phone,email,source,interest,status,follow_up_date,notes,created_at';
+  const lines = (state.leads || []).map((l) => [l.full_name,l.phone,l.email||'',l.source,l.interest||'',l.status,l.follow_up_date||'',String(l.notes||'').replaceAll(',',';'),l.created_at].join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([[head,...lines].join('\n')], { type: 'text/csv' }));
+  a.download = 'ayansh-leads.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+function initLeadControls() {
+  $('leadSource').innerHTML = Logic.LEAD_SOURCES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('leadSource').value = 'WhatsApp';
+  $('leadSourceFilter').innerHTML = '<option value="all">All sources</option>' +
+    Logic.LEAD_SOURCES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+}
+
 function bindEvents() {
   $('loginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -570,10 +651,17 @@ function bindEvents() {
     renderStaffRows();
   });
   $('saveStaffBtn').addEventListener('click', saveStaffRows);
+  $('addLeadForm').addEventListener('submit', addLead);
+  $('leadSearch').addEventListener('input', renderLeads);
+  $('leadSourceFilter').addEventListener('change', renderLeads);
+  $('leadRefreshBtn').addEventListener('click', loadLeads);
+  $('leadImportBtn').addEventListener('click', importLeads);
+  $('leadExportBtn').addEventListener('click', exportLeads);
 }
 
 async function init() {
   initStatusFilter();
+  initLeadControls();
   bindEvents();
   if (handleRecoveryHash()) return;
   loadSession();

@@ -95,6 +95,35 @@
         <div class="stat"><strong id="statEnrolled">0</strong>Enrolled</div>
       </div>
 
+      <div class="card" id="leadsCard">
+        <h2>Leads — WhatsApp / Instagram / Facebook / Calls</h2>
+        <p class="muted">Website leads come automatically. Add every WhatsApp, Instagram, Facebook, phone-call and walk-in lead here so follow-up is in one place.</p>
+        <div id="leadMessage"></div>
+        <form id="addLeadForm">
+          <div class="lead-grid">
+            <div class="field"><label for="leadName">Name *</label><input id="leadName" required placeholder="Student name"></div>
+            <div class="field"><label for="leadPhone">Phone / WhatsApp *</label><input id="leadPhone" required inputmode="tel" placeholder="97017 18181"></div>
+            <div class="field"><label for="leadSource">Source *</label><select id="leadSource"></select></div>
+            <div class="field"><label for="leadEmail">Email</label><input id="leadEmail" type="email" placeholder="Optional"></div>
+            <div class="field"><label for="leadInterest">Interest</label><input id="leadInterest" placeholder="UK Master's, dependent visa…"></div>
+            <div class="field"><label for="leadFollowUp">Follow-up date</label><input id="leadFollowUp" type="date"></div>
+          </div>
+          <div class="field"><label for="leadNotes">Notes</label><textarea id="leadNotes" placeholder="What did they ask?"></textarea></div>
+          <div class="actions"><button class="btn btn-gold" type="submit">+ Add Lead</button></div>
+        </form>
+        <hr>
+        <div class="toolbar">
+          <div class="field"><label for="leadSearch">Search leads</label><input id="leadSearch" type="search" placeholder="Name, phone, source…"></div>
+          <div class="field"><label for="leadSourceFilter">Source</label><select id="leadSourceFilter"></select></div>
+          <button id="leadRefreshBtn" class="btn btn-light" type="button">Refresh leads</button>
+        </div>
+        <div class="field"><label for="leadCsv">Import leads (CSV paste: name,phone,email,source,interest,notes)</label>
+          <textarea id="leadCsv" placeholder="Ravi,9701718181,,WhatsApp,UK Master's,Asked fees"></textarea></div>
+        <div class="actions"><button id="leadImportBtn" class="btn btn-primary" type="button">Import CSV leads</button>
+        <button id="leadExportBtn" class="btn btn-light" type="button">Export leads CSV</button></div>
+        <div id="leadList" class="student-list" style="margin-top:14px"></div>
+      </div>
+
       <div class="card">
         <div class="toolbar">
           <div class="field">

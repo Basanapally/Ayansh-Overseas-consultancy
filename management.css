@@ -22,3 +22,5 @@ input,select,textarea{width:100%;border:1.5px solid #b9c4d8;border-radius:12px;p
 .empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed #b9c4d8;border-radius:14px}.footer{color:var(--muted);text-align:center;padding:8px 20px 28px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.student-list{max-height:none}}
 @media(max-width:560px){body{font-size:16px}h1{font-size:24px}.wrap{padding:14px}.card{padding:16px}.detail-grid{grid-template-columns:1fr}.staff-row{grid-template-columns:1fr}.topbar{padding:16px}.logo{width:50px;height:50px}}
+
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lead-overdue{border-color:var(--red)!important;background:#fff5f5}@media(max-width:900px){.lead-grid{grid-template-columns:1fr}}
