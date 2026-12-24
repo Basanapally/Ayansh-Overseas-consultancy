@@ -230,7 +230,7 @@ function renderDetail() {
           <button class="btn btn-red" type="button" data-doc-reject="${esc(doc.id)}">Reject</button>
         </div>
       </div>`).join('') : '<div class="muted small">No file submitted for this type.</div>';
-    return `<div class="check"><div class="check-head"><strong>${esc(item.label)}</strong>${statePill}</div>${files}</div>`;
+    return `<div class="check"><div class="check-head"><strong>${esc(item.label)}</strong>${statePill}</div>${files}<div class="doc-actions"><button class="btn btn-gold" type="button" data-doc-request="${esc(item.key)}">Request this document again</button></div></div>`;
   }).join('');
 
   $('studentDetail').className = '';
@@ -257,6 +257,7 @@ function renderDetail() {
       <div class="actions">
         <button id="saveStatusBtn" class="btn btn-primary" type="button">Save status &amp; note</button>
         <button id="requestMissingBtn" class="btn btn-gold" type="button">Request missing documents</button>
+        <button id="inviteBtn" class="btn btn-light" type="button">Queue start-journey email</button>
       </div>`
       : '<div class="empty">Student has registered but has not added application details yet. Ask them to complete the Status tab in the AOC app.</div>'}
 
@@ -266,12 +267,51 @@ function renderDetail() {
   if (app) {
     $('saveStatusBtn').addEventListener('click', () => saveApplication(false));
     $('requestMissingBtn').addEventListener('click', () => saveApplication(true));
+    $('inviteBtn').addEventListener('click', queueInviteEmail);
   }
   document.querySelectorAll('[data-doc-view]').forEach((b) => b.addEventListener('click', () => viewDocument(b.dataset.docView)));
   document.querySelectorAll('[data-doc-approve]').forEach((b) => b.addEventListener('click', () => setDocumentStatus(b.dataset.docApprove, 'approved')));
   document.querySelectorAll('[data-doc-reject]').forEach((b) => b.addEventListener('click', () => setDocumentStatus(b.dataset.docReject, 'rejected')));
+  document.querySelectorAll('[data-doc-request]').forEach((b) => b.addEventListener('click', () => requestDocument(b.dataset.docRequest)));
 }
 
+
+async function notifyStudent(student, title, body, template, payload = {}) {
+  // In-app notification + email outbox. Requires live-tracking migration;
+  // failures are reported, never silently claimed as sent.
+  await api('/rest/v1/notifications', { method: 'POST', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify(Logic.notificationPayload(student, title, body)) });
+  await api('/rest/v1/email_outbox', { method: 'POST', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify(Logic.emailOutboxPayload(student, template, payload)) });
+}
+async function requestDocument(typeKey) {
+  const student = selectedStudent(); if (!student) return;
+  try {
+    const payload = Logic.documentRequestPayload(student, typeKey);
+    await api('/rest/v1/document_requests', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(payload) });
+    if (student.application) {
+      await api(`/rest/v1/applications?id=eq.${encodeURIComponent(student.application.id)}`, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ status: 'documents_needed', counsellor_notes: payload.message }) });
+    }
+    await notifyStudent(student, 'Document requested', payload.message, 'document_requested', { document_type: typeKey });
+    await loadDashboard();
+    message('dashMessage', 'Document requested. Student gets an in-app notification; email is queued for the email worker.', 'ok');
+  } catch (error) {
+    message('dashMessage', `Request not saved — apply the live-tracking SQL migration first. ${friendlyError(error)}`, 'error');
+  }
+}
+async function queueInviteEmail() {
+  const student = selectedStudent(); if (!student) return;
+  try {
+    await notifyStudent(student, 'Your AOC journey has started',
+      'Thanks for starting your abroad journey with AOC. Please download the AOC app for live tracking of your application.',
+      'start_journey_invite', { app_download_url: 'https://ayanshoverseasconsultancy.online/downloads/Ayansh.apk' });
+    message('dashMessage', 'Start-journey email queued (app link by email only) and in-app notification created.', 'ok');
+  } catch (error) {
+    message('dashMessage', `Invite not queued — apply the live-tracking SQL migration / email worker first. ${friendlyError(error)}`, 'error');
+  }
+}
 async function saveApplication(requestMissing) {
   const student = selectedStudent();
   if (!student?.application) return;
@@ -285,6 +325,9 @@ async function saveApplication(requestMissing) {
       headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({ status, counsellor_notes: note })
     });
+    try { await notifyStudent(student, requestMissing ? 'Documents needed' : 'Application status updated',
+      requestMissing ? note : `Your application status is now ${Logic.STATUS_LABELS[status] || status}.`,
+      requestMissing ? 'document_requested' : 'status_updated', { status }); } catch (_) {}
     await loadDashboard();
     message('dashMessage', requestMissing
       ? 'Missing documents requested. Student will see Documents needed and the note in the app.'

@@ -19,6 +19,10 @@
 
   const DOCUMENT_TYPES = [
     { key: 'passport', label: 'Passport', required: true },
+    { key: 'tenth_certificate', label: '10th certificate / marksheet', required: true },
+    { key: 'intermediate_certificate', label: 'Intermediate certificate / marksheet', required: true },
+    { key: 'job_experience', label: 'Job experience letter', required: false },
+    { key: 'payslips', label: 'Payslips', required: false },
     { key: 'degree_certificate', label: 'Degree certificate', required: true },
     { key: 'transcript', label: 'Transcripts / marksheets', required: true },
     { key: 'english_test', label: 'English test (if required)', required: false },
@@ -140,6 +144,18 @@
     return existing && !existing.includes(request) ? `${existing}\n${request}` : (existing || request);
   }
 
+  function documentRequestPayload(student, typeKey) {
+    const type = DOCUMENT_TYPES.find((t) => t.key === typeKey) || { key: typeKey, label: typeKey };
+    return { student_id: student.profile.id, application_id: student.application?.id || null,
+      document_type: type.key, status: 'open',
+      message: `Please upload your ${type.label} in the AOC app.` };
+  }
+  function notificationPayload(student, title, body, kind='update') {
+    return { student_id: student.profile.id, title, body, kind, is_read: false };
+  }
+  function emailOutboxPayload(student, template, payload={}) {
+    return { student_id: student.profile.id, recipient: student.profile.email, template, payload, status: 'queued' };
+  }
   return {
     STATUS_LABELS,
     DOCUMENT_TYPES,
@@ -154,6 +170,9 @@
     missingDocuments,
     filterStudents,
     validateStaffList,
-    missingRequestNote
+    missingRequestNote,
+    documentRequestPayload,
+    notificationPayload,
+    emailOutboxPayload
   };
 });
