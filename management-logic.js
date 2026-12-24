@@ -84,6 +84,41 @@
       .filter(l=>l.full_name&&normalizePhone(l.phone).length>=10);
   }
   function whatsappLink(phone){const n=normalizePhone(phone);return n?`https://wa.me/${n}`:'';}
+  const TABS = ['leads','students','documents','reports','access'];
+  const TAB_HELP = {
+    leads:'Leads: every enquiry in one list. Website leads come automatically. Add WhatsApp / Instagram / Facebook / call leads with + Add Lead.',
+    students:'Students: students who started with Ayansh. Select a student to see course, status and documents.',
+    documents:'Documents: all uploaded and missing documents. Tap a student to approve or request documents.',
+    reports:'Reports: simple counts of leads, students and documents.',
+    access:'Access: Boss only. Add or remove Boss / Staff emails.'
+  };
+  function countBy(rows, key, labels){
+    const out={}; (labels||[]).forEach(l=>out[l]=0);
+    (rows||[]).forEach(r=>{const k=typeof key==='function'?key(r):r[key]; if(k)out[k]=(out[k]||0)+1;});
+    return out;
+  }
+  function buildReports(leads, students){
+    const docs=(students||[]).flatMap(s=>s.documents||[]);
+    return {
+      totalLeads:(leads||[]).length,
+      leadsBySource:countBy(leads,'source',LEAD_SOURCES),
+      leadsByStatus:countBy(leads,'status',LEAD_STATUSES),
+      totalStudents:(students||[]).length,
+      studentsByStatus:countBy(students,s=>STATUS_LABELS[s.status]||s.status),
+      documentsWaiting:docs.filter(d=>d.status==='uploaded').length,
+      documentsApproved:docs.filter(d=>d.status==='approved').length,
+      studentsMissingDocuments:(students||[]).filter(s=>(s.missing||[]).length).length
+    };
+  }
+  function documentQueue(students){
+    return (students||[]).map(s=>({
+      studentId:s.profile.id,
+      name:s.profile.full_name||s.profile.email||'Student',
+      waiting:(s.documents||[]).filter(d=>d.status==='uploaded').length,
+      approved:(s.documents||[]).filter(d=>d.status==='approved').length,
+      missing:(s.missing||[]).map(m=>m.label)
+    })).sort((a,b)=>(b.waiting-a.waiting)||(b.missing.length-a.missing.length)||a.name.localeCompare(b.name));
+  }
   function normalizeEmail(value) {
     return String(value || '').trim().toLowerCase();
   }
@@ -219,6 +254,6 @@
     notificationPayload,
     emailOutboxPayload,
     LEAD_SOURCES, LEAD_STATUSES, normalizePhone, validateLead, leadPayload,
-    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink
+    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink, TABS, TAB_HELP, buildReports, documentQueue
   };
 });

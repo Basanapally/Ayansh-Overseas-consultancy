@@ -122,6 +122,7 @@ async function checkStaffAccess() {
   }
   $('roleBadge').textContent = state.staff.role === 'boss' ? 'Boss login' : 'Staff login';
   $('accessCard').classList.toggle('hidden', !Logic.canManageAccess(state.staff));
+  $('accessTabBtn').classList.toggle('hidden', !Logic.canManageAccess(state.staff));
   show('dashboardView');
   await loadDashboard();
   if (Logic.canManageAccess(state.staff)) await loadStaffRows();
@@ -140,13 +141,14 @@ async function loadDashboard() {
     state.selectedId = state.students[0]?.profile.id || null;
   }
   renderStats();
-  renderStudents();
+  renderStudents(); renderDocuments(); renderReports();
   loadLeads();
   renderDetail();
   message('dashMessage', '');
 }
 
 function renderStats() {
+  const sl=$('statLeads'); if(sl) sl.textContent=(state.leads||[]).length;
   $('statStudents').textContent = state.students.length;
   $('statDocsNeeded').textContent = state.students.filter((s) => s.status === 'documents_needed' || s.missing.length).length;
   $('statWaitingReview').textContent = state.students.reduce(
@@ -492,7 +494,7 @@ function handleRecoveryHash() {
 async function loadLeads() {
   try {
     state.leads = await api('/rest/v1/leads?select=*&order=created_at.desc&limit=500') || [];
-    renderLeads();
+    renderLeads(); renderStats(); renderReports();
   } catch (error) {
     $('leadList').innerHTML = '<div class="empty">Leads table not ready yet — run supabase/aoc-leads.sql in Supabase SQL Editor once.</div>';
   }
@@ -567,7 +569,48 @@ function initLeadControls() {
     Logic.LEAD_SOURCES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 }
 
+function showTab(name){
+  if(!Logic.TABS.includes(name)) name='leads';
+  if(name==='access' && !Logic.canManageAccess(state.staff)) name='leads';
+  Logic.TABS.forEach(t=>{
+    $('tab-'+t)?.classList.toggle('hidden', t!==name);
+    document.querySelector(`[data-tab="${t}"]`)?.classList.toggle('active', t===name);
+  });
+  $('tabHelp').textContent=Logic.TAB_HELP[name];
+  if(name==='documents') renderDocuments();
+  if(name==='reports') renderReports();
+}
+function renderDocuments(){
+  const box=$('documentQueue'); if(!box) return;
+  const rows=Logic.documentQueue(state.students||[]);
+  box.innerHTML=rows.length?rows.map(r=>`<button type="button" class="student" data-doc-student="${esc(r.studentId)}">
+    <span class="student-name">${esc(r.name)}</span><br>
+    <span class="pill pill-gold">${r.waiting} waiting review</span>
+    <span class="pill pill-green">${r.approved} approved</span>
+    ${r.missing.length?`<span class="pill pill-red">Missing: ${esc(r.missing.join(', '))}</span>`:'<span class="pill pill-green">Main documents in</span>'}
+    </button>`).join(''):'<div class="empty">No students yet.</div>';
+  box.querySelectorAll('[data-doc-student]').forEach(b=>b.addEventListener('click',()=>{
+    state.selectedId=b.dataset.docStudent; renderStudents(); renderDetail(); showTab('students');
+    $('detailCard')?.scrollIntoView({behavior:'smooth'});
+  }));
+}
+function reportList(title, obj){
+  const rows=Object.entries(obj||{}).map(([k,v])=>`<div class="detail"><span>${esc(k)}</span><strong>${v}</strong></div>`).join('');
+  return `<div><h3>${esc(title)}</h3><div class="detail-grid">${rows||'<div class="empty">No data yet.</div>'}</div></div>`;
+}
+function renderReports(){
+  const box=$('reportBox'); if(!box) return;
+  const r=Logic.buildReports(state.leads||[], state.students||[]);
+  box.innerHTML=`<div class="report-grid">
+    <div class="detail"><span>Total leads</span><strong>${r.totalLeads}</strong></div>
+    <div class="detail"><span>Total students</span><strong>${r.totalStudents}</strong></div>
+    <div class="detail"><span>Documents waiting review</span><strong>${r.documentsWaiting}</strong></div>
+    <div class="detail"><span>Documents approved</span><strong>${r.documentsApproved}</strong></div>
+    <div class="detail"><span>Students missing documents</span><strong>${r.studentsMissingDocuments}</strong></div>
+    </div>`+reportList('Leads by source',r.leadsBySource)+reportList('Leads by status',r.leadsByStatus)+reportList('Students by status',r.studentsByStatus);
+}
 function bindEvents() {
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
   $('loginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     try {

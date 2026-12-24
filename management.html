@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#041c28">
   <title>AOC Management Dashboard</title>
   <link rel="icon" type="image/jpeg" href="ayansh-logo.jpg">
-  <link rel="stylesheet" href="management.css?v=premium-navy-gold-1">
+  <link rel="stylesheet" href="management.css?v=one-dashboard-1">
 </head>
 <body>
   <header class="topbar">
@@ -15,7 +15,7 @@
       <img class="logo" src="ayansh-logo.jpg" alt="Ayansh Overseas Consultancy Logo">
       <div>
         <h1>AOC Management</h1>
-        <div class="subtitle">Ayansh Overseas Consultancy — student documents &amp; status</div>
+        <div class="subtitle">Ayansh Overseas Consultancy — Leads, Students &amp; Documents in one place</div>
       </div>
     </div>
     <div id="userBox" class="userbox hidden">
@@ -31,7 +31,7 @@
         <img class="login-logo" src="ayansh-logo.jpg" alt="Ayansh Overseas Consultancy Logo">
         <p class="eyebrow">Ayansh Overseas Consultancy</p>
         <h2>Staff login</h2>
-        <p class="muted">Only approved AOC Boss / Staff emails can open student documents.</p>
+        <p class="muted">Only approved Boss / Staff emails. One login for Leads, Students, Documents, Reports and Access.</p>
         <div id="authMessage"></div>
 
         <form id="loginForm">
@@ -92,15 +92,25 @@
 
     <section id="dashboardView" class="wrap hidden">
       <div id="dashMessage"></div>
-      <div class="stats" aria-label="Student summary">
+      <div class="stats" aria-label="Summary">
+        <div class="stat"><strong id="statLeads">0</strong>Leads</div>
         <div class="stat"><strong id="statStudents">0</strong>Students</div>
         <div class="stat"><strong id="statDocsNeeded">0</strong>Documents needed</div>
         <div class="stat"><strong id="statWaitingReview">0</strong>Documents waiting review</div>
         <div class="stat"><strong id="statEnrolled">0</strong>Enrolled</div>
       </div>
 
-      <div class="card" id="leadsCard">
-        <h2>Leads — WhatsApp / Instagram / Facebook / Calls</h2>
+      <nav class="tabs" aria-label="Management sections">
+        <button class="tab active" type="button" data-tab="leads">1. Leads</button>
+        <button class="tab" type="button" data-tab="students">2. Students</button>
+        <button class="tab" type="button" data-tab="documents">3. Documents</button>
+        <button class="tab" type="button" data-tab="reports">4. Reports</button>
+        <button id="accessTabBtn" class="tab hidden" type="button" data-tab="access">5. Access</button>
+      </nav>
+      <p class="muted tab-help" id="tabHelp">Leads: every enquiry in one list. Website leads come automatically. Add WhatsApp / Instagram / Facebook / call leads with + Add Lead.</p>
+      <section id="tab-leads" class="tab-panel">
+<div class="card" id="leadsCard">
+        <h2>Leads</h2>
         <p class="muted">Website leads come automatically. Add every WhatsApp, Instagram, Facebook, phone-call and walk-in lead here so follow-up is in one place.</p>
         <div id="leadMessage"></div>
         <form id="addLeadForm">
@@ -128,7 +138,11 @@
         <div id="leadList" class="student-list" style="margin-top:14px"></div>
       </div>
 
+      </section>
+      <section id="tab-students" class="tab-panel hidden">
       <div class="card">
+        <h2>Students</h2>
+        <p class="muted">Students who started with Ayansh and use the AOC app. Select a student to see details.</p>
         <div class="toolbar">
           <div class="field">
             <label for="searchInput">Search student</label>
@@ -144,7 +158,7 @@
 
       <div class="layout">
         <div class="card">
-          <h2>Students</h2>
+          <h2>Student list</h2>
           <div id="studentList" class="student-list"></div>
         </div>
 
@@ -154,8 +168,20 @@
         </div>
       </div>
 
-      <div id="accessCard" class="card hidden">
-        <h2>Access settings</h2>
+            </section>
+      <section id="tab-documents" class="tab-panel hidden">
+        <div class="card"><h2>Documents</h2>
+        <p class="muted">All student documents in one list. Tap a student name to open full details, approve or request documents.</p>
+        <div id="documentQueue"></div></div>
+      </section>
+      <section id="tab-reports" class="tab-panel hidden">
+        <div class="card"><h2>Reports</h2>
+        <p class="muted">Simple counts. No need to open any other dashboard.</p>
+        <div id="reportBox"></div></div>
+      </section>
+      <section id="tab-access" class="tab-panel hidden">
+<div id="accessCard" class="card hidden">
+        <h2>Access</h2>
         <p class="muted">Boss only. Add approved emails, choose Boss or Staff, then Save. Staff can view/download documents and update status. Only Boss can change access.</p>
         <div id="accessMessage"></div>
         <div id="staffRows"></div>
@@ -164,6 +190,7 @@
           <button id="saveStaffBtn" class="btn btn-primary" type="button">Save access</button>
         </div>
       </div>
+      </section>
     </section>
   </main>
 
