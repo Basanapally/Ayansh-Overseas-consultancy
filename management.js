@@ -576,9 +576,11 @@ function showTab(name){
     $('tab-'+t)?.classList.toggle('hidden', t!==name);
     document.querySelector(`[data-tab="${t}"]`)?.classList.toggle('active', t===name);
   });
-  $('tabHelp').textContent=Logic.TAB_HELP[name];
-  if(name==='documents') renderDocuments();
-  if(name==='reports') renderReports();
+  const help=$('tabHelp'); if(help) help.textContent=Logic.TAB_HELP[name]||'';
+  try{
+    if(name==='documents') renderDocuments();
+    if(name==='reports') renderReports();
+  }catch(e){ console.error(e); }
 }
 function renderDocuments(){
   const box=$('documentQueue'); if(!box) return;
@@ -609,8 +611,17 @@ function renderReports(){
     <div class="detail"><span>Students missing documents</span><strong>${r.studentsMissingDocuments}</strong></div>
     </div>`+reportList('Leads by source',r.leadsBySource)+reportList('Leads by status',r.leadsByStatus)+reportList('Students by status',r.studentsByStatus);
 }
+let tabsBound=false;
+function bindTabs(){
+  if(tabsBound) return; tabsBound=true;
+  // Delegation: works even if tab buttons are re-rendered / shown later.
+  document.addEventListener('click',(event)=>{
+    const btn=event.target.closest?.('[data-tab]');
+    if(btn) showTab(btn.dataset.tab);
+  });
+}
 function bindEvents() {
-  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+  bindTabs();
   $('loginForm').addEventListener('submit', async (event) => {
     event.preventDefault();
     try {
@@ -703,6 +714,7 @@ function bindEvents() {
 }
 
 async function init() {
+  bindTabs(); // first, so tabs always switch even if later init fails
   initStatusFilter();
   initLeadControls();
   bindEvents();
