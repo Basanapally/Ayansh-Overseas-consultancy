@@ -502,20 +502,41 @@ async function loadLeads() {
 function renderLeads() {
   const leads = Logic.filterLeads(state.leads || [], $('leadSearch').value, $('leadSourceFilter').value);
   const today = new Date().toISOString().slice(0, 10);
-  if (!leads.length) { $('leadList').innerHTML = '<div class="empty">No leads found. Add the first WhatsApp / call lead above.</div>'; return; }
-  $('leadList').innerHTML = leads.map((l) => {
-    const overdue = l.follow_up_date && l.follow_up_date <= today && !['Started','Not Converting'].includes(l.status);
+  const count = $('leadCount');
+  if (count) count.textContent = `${leads.length} lead${leads.length === 1 ? '' : 's'} — full details below`;
+  if (!leads.length) { $('leadList').innerHTML = '<div class="empty">No leads found. Add the first WhatsApp / call lead below.</div>'; return; }
+  const row = (label, value) => `<div class="lead-field"><span>${label}</span><strong>${esc(value || 'Not provided')}</strong></div>`;
+  $('leadList').innerHTML = leads.map((l, i) => {
+    const v = Logic.leadView(l);
+    const overdue = v.followUp && v.followUp <= today && !['Started','Not Converting','Closed'].includes(v.status);
     const statusOptions = Logic.LEAD_STATUSES.map((st) =>
-      `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('');
-    return `<div class="student ${overdue ? 'lead-overdue' : ''}">
-      <div class="student-name">${esc(l.full_name)} <span class="pill pill-gold">${esc(l.source)}</span>${Logic.isTestLead(l)?'<span class="pill pill-red">TEST</span>':''}${overdue ? '<span class="pill pill-red">Follow up today</span>' : ''}</div>
-      <div class="muted small">${esc(l.phone)}${l.email ? ` • ${esc(l.email)}` : ''} • ${esc(formatDate(l.created_at))}</div>
-      <div>${esc([l.interest, l.notes].filter(Boolean).join(' — '))}</div>
-      <div class="doc-actions">
-        <a class="btn btn-green" target="_blank" rel="noopener" href="${esc(Logic.whatsappLink(l.phone))}">WhatsApp</a>
-        <a class="btn btn-light" href="tel:+${esc(Logic.normalizePhone(l.phone))}">Call</a>
-        <select data-lead-status="${esc(l.id)}" aria-label="Lead status" style="flex:1 1 160px">${statusOptions}</select>
-      </div></div>`;
+      `<option value="${esc(st)}" ${v.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('');
+    const when = v.createdAt ? new Date(v.createdAt).toLocaleString('en-GB',
+      { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Asia/Kolkata' }) + ' IST' : '';
+    return `<article class="lead-card ${overdue ? 'lead-overdue' : ''}">
+      <div class="lead-head">
+        <div><div class="lead-number">Lead ${i + 1} of ${leads.length}</div>
+        <div class="lead-name">${esc(v.name)}</div>
+        ${v.leadRef ? `<div class="lead-ref">${esc(v.leadRef)}</div>` : ''}</div>
+        <div class="lead-pills"><span class="pill pill-gold">${esc(v.source)}</span>
+        <span class="pill ${v.status === 'Closed' ? 'pill-red' : 'pill-green'}">${esc(v.status)}</span>
+        ${v.isTest ? '<span class="pill pill-red">TEST</span>' : ''}
+        ${overdue ? '<span class="pill pill-red">Follow up today</span>' : ''}</div>
+      </div>
+      <div class="lead-grid-details">
+        ${row('Phone / WhatsApp', v.phone)}${row('Email', v.email)}
+        ${row('Source', v.source)}${row('Interest', v.interest)}
+        ${row('Received', when)}${row('Follow-up date', v.followUp)}
+        ${row('Status', v.status)}
+      </div>
+      <div class="lead-notes"><span>Notes / enquiry</span><p>${esc(v.notes || 'Not provided')}</p></div>
+      <div class="doc-actions lead-actions">
+        ${v.phoneRaw ? `<a class="btn btn-green" target="_blank" rel="noopener" href="${esc(Logic.whatsappLink(v.phoneRaw))}">WhatsApp ${esc(v.phone)}</a>
+        <a class="btn btn-light" href="tel:+${esc(v.phoneRaw)}">Call</a>` : ''}
+        ${v.email ? `<a class="btn btn-light" href="mailto:${esc(v.email)}">Email</a>` : ''}
+        <label class="lead-status-label">Change status
+          <select data-lead-status="${esc(v.id)}" aria-label="Lead status for ${esc(v.name)}">${statusOptions}</select></label>
+      </div></article>`;
   }).join('');
   document.querySelectorAll('[data-lead-status]').forEach((sel) => sel.addEventListener('change', async () => {
     try {

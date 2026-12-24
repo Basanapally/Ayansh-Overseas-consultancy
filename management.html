@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#041c28">
   <title>AOC Management Dashboard</title>
   <link rel="icon" type="image/jpeg" href="ayansh-logo.jpg">
-  <link rel="stylesheet" href="management.css?v=one-dashboard-1">
+  <link rel="stylesheet" href="management.css?v=lead-details-1">
 </head>
 <body>
   <header class="topbar">
@@ -111,8 +111,18 @@
       <section id="tab-leads" class="tab-panel">
 <div class="card" id="leadsCard">
         <h2>Leads</h2>
-        <p class="muted">Website leads come automatically. Add every WhatsApp, Instagram, Facebook, phone-call and walk-in lead here so follow-up is in one place.</p>
+        <p class="muted">Every visitor lead with full details — name, phone, email, source, interest, date/time, status and notes. Website leads come automatically.</p>
         <div id="leadMessage"></div>
+        <div class="toolbar">
+          <div class="field"><label for="leadSearch">Search leads</label><input id="leadSearch" type="search" placeholder="Name, phone, source…"></div>
+          <div class="field"><label for="leadSourceFilter">Source</label><select id="leadSourceFilter"></select></div>
+          <button id="leadRefreshBtn" class="btn btn-light" type="button">Refresh leads</button>
+        </div>
+                <h3 id="leadCount" class="lead-count">Leads — full details below</h3>
+        <div id="leadList" class="lead-list"></div>
+        <hr>
+        <h3>Add a lead manually</h3>
+        <p class="muted">For WhatsApp, Instagram, Facebook, phone-call and walk-in leads.</p>
         <form id="addLeadForm">
           <div class="lead-grid">
             <div class="field"><label for="leadName">Name *</label><input id="leadName" required placeholder="Student name"></div>
@@ -125,17 +135,12 @@
           <div class="field"><label for="leadNotes">Notes</label><textarea id="leadNotes" placeholder="What did they ask?"></textarea></div>
           <div class="actions"><button class="btn btn-gold" type="submit">+ Add Lead</button></div>
         </form>
-        <hr>
-        <div class="toolbar">
-          <div class="field"><label for="leadSearch">Search leads</label><input id="leadSearch" type="search" placeholder="Name, phone, source…"></div>
-          <div class="field"><label for="leadSourceFilter">Source</label><select id="leadSourceFilter"></select></div>
-          <button id="leadRefreshBtn" class="btn btn-light" type="button">Refresh leads</button>
-        </div>
+                <details class="lead-import"><summary>Import / export leads (CSV)</summary>
         <div class="field"><label for="leadCsv">Import leads (CSV paste: name,phone,email,source,interest,notes)</label>
           <textarea id="leadCsv" placeholder="Ravi,9701718181,,WhatsApp,UK Master's,Asked fees"></textarea></div>
         <div class="actions"><button id="leadImportBtn" class="btn btn-primary" type="button">Import CSV leads</button>
         <button id="leadExportBtn" class="btn btn-light" type="button">Export leads CSV</button></div>
-        <div id="leadList" class="student-list" style="margin-top:14px"></div>
+                </details>
       </div>
 
       </section>
@@ -195,7 +200,7 @@
   </main>
 
   <footer class="footer">Private AOC management area. Student documents are sensitive — download only when needed.</footer>
-  <script src="management-logic.js?v=leads-sync-1"></script>
-  <script src="management.js?v=leads-sync-1"></script>
+  <script src="management-logic.js?v=lead-details-1"></script>
+  <script src="management.js?v=lead-details-1"></script>
 </body>
 </html>

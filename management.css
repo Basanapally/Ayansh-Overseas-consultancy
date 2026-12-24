@@ -181,3 +181,25 @@ textarea{min-height:110px;resize:vertical}
 .stats{grid-template-columns:repeat(5,1fr)}
 .report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:1fr}.tab{flex-basis:42%}}
+
+/* ---------- Lead detail cards ---------- */
+.lead-count{margin:18px 0 10px;color:var(--navy);font-size:20px}
+.lead-list{display:grid;gap:14px}
+.lead-card{background:linear-gradient(180deg,#fff,#fffaf0);border:1.5px solid var(--line);border-top:5px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 10px 26px rgba(4,28,40,.12)}
+.lead-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.lead-number{color:var(--muted);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.lead-name{font-weight:900;font-size:24px;line-height:1.2;color:var(--navy);overflow-wrap:anywhere}
+.lead-ref{color:var(--muted);font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.lead-pills{text-align:right}
+.lead-grid-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.lead-field{background:#f8f5ec;border:1px solid var(--line-soft);border-radius:13px;padding:10px 12px;min-width:0}
+.lead-field span,.lead-notes span{display:block;color:var(--muted);font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.lead-field strong{display:block;margin-top:3px;color:var(--ink);font-size:16.5px;overflow-wrap:anywhere}
+.lead-notes{margin-top:10px;background:#fff;border:1px solid var(--line-soft);border-radius:13px;padding:10px 12px}
+.lead-notes p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.lead-actions{align-items:stretch}
+.lead-status-label{flex:1 1 180px;font-weight:800;color:var(--navy)}
+.lead-status-label select{width:100%;min-height:44px;margin-top:4px}
+.lead-import{margin-top:16px}.lead-import summary{cursor:pointer;font-weight:900;color:var(--navy);padding:10px 0}
+@media(max-width:900px){.lead-grid-details{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.lead-grid-details{grid-template-columns:1fr}.lead-pills{text-align:left}.lead-name{font-size:21px}.lead-card{padding:15px}}

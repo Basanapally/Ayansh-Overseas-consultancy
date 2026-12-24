@@ -64,7 +64,7 @@
     return (leads||[]).filter(l=>{
       if(source&&source!=='all'&&l.source!==source)return false;
       if(!needle)return true;
-      return [l.full_name,l.phone,l.email,l.source,l.interest,l.status,l.notes].join(' ').toLowerCase().includes(needle);
+      const v=leadView(l); return [v.name,v.leadRef,v.phone,v.phoneRaw,v.email,v.source,v.interest,v.status,v.notes].join(' ').toLowerCase().includes(needle);
     });
   }
   function parseLeadCsv(text, defaultSource='WhatsApp'){
@@ -88,6 +88,30 @@
   function sheetLeadPayload(l){return{leadType:'Management - '+(l.source||'Lead'),name:l.full_name||l.name||'',phone:l.phone||'',email:l.email||'',destination:'',level:l.interest||'',intake:'',message:[l.notes,l.follow_up_date?'Follow up: '+l.follow_up_date:''].filter(Boolean).join(' '),source:l.source||'Website',status:l.status||'New Lead',website:''};}
   function sheetRowToLead(row,externalId){const test=isTestLead(row);return{full_name:String(row.full_name||row.name||'Lead').trim(),phone:normalizePhone(row.phone),email:normalizeEmail(row.email)||null,source:LEAD_SOURCES.includes(row.source)?row.source:'Website',interest:String(row.interest||'').trim()||null,notes:[test?'TEST / self-test imported from Sheet':'Imported from Sheet',row.notes||row.message||''].filter(Boolean).join(' — '),status:test?'Closed':(LEAD_STATUSES.includes(row.status)?row.status:'New Lead'),created_by:'sheet-import',external_id:externalId||null,created_at:row.created_at||undefined};}
   function whatsappLink(phone){const n=normalizePhone(phone);return n?`https://wa.me/${n}`:'';}
+  function displayPhone(phone){const n=normalizePhone(phone);if(!n)return '';if(n.length===12&&n.startsWith('91'))return `+91 ${n.slice(2,7)} ${n.slice(7)}`;return '+'+n;}
+  // Normalise every lead shape (Supabase, Sheet import, webhook, manual) for display.
+  // An imported Lead ID (AOC-...) must never be shown as the visitor's name.
+  function leadView(l){
+    l=l||{};
+    const rawName=String(l.full_name||l.name||l.lead_name||l.student_name||'').trim();
+    const idLike=/^(AOC[-_ ]?\d|sheet-import-)/i.test(rawName);
+    const external=String(l.external_id||'').replace(/^sheet-import-/,'');
+    const interest=[l.interest,l.course,l.destination,l.level,l.intake,l.lead_type,l.leadType]
+      .map(v=>String(v||'').trim()).filter((v,i,a)=>v&&a.indexOf(v)===i).join(' — ');
+    return {
+      id:l.id||'', name:idLike||!rawName?'Visitor lead':rawName,
+      leadRef:idLike?rawName:(external&&!/^[0-9a-f-]{36}$/i.test(external)?external:''),
+      phone:displayPhone(l.phone||l.mobile||l.whatsapp||l.phone_number||l.contact_phone),
+      phoneRaw:normalizePhone(l.phone||l.mobile||l.whatsapp||l.phone_number||l.contact_phone),
+      email:String(l.email||l.email_address||'').trim(),
+      source:String(l.source||'Website').trim()||'Website', interest,
+      status:LEAD_STATUSES.includes(l.status)?l.status:(String(l.status||'').trim()||'New Lead'),
+      notes:String(l.notes||l.message||l.enquiry||l.enquiry_details||'').trim(),
+      followUp:String(l.follow_up_date||l.follow_up||l.followUpDate||'').trim(),
+      createdAt:l.created_at||l.submitted_at||l.timestamp||l.date||'',
+      isTest:isTestLead(l)
+    };
+  }
   const TABS = ['leads','students','documents','reports','access'];
   const TAB_HELP = {
     leads:'Leads: every enquiry in one list. Website leads come automatically. Add WhatsApp / Instagram / Facebook / call leads with + Add Lead.',
@@ -258,6 +282,6 @@
     notificationPayload,
     emailOutboxPayload,
     LEAD_SOURCES, LEAD_STATUSES, normalizePhone, validateLead, leadPayload,
-    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink, SHEET_INTAKE_URL, isTestLead, sheetLeadPayload, sheetRowToLead, TABS, TAB_HELP, buildReports, documentQueue
+    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink, displayPhone, leadView, SHEET_INTAKE_URL, isTestLead, sheetLeadPayload, sheetRowToLead, TABS, TAB_HELP, buildReports, documentQueue
   };
 });
