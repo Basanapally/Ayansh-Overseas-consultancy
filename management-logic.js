@@ -41,7 +41,7 @@
   };
 
   const LEAD_SOURCES = ['Website','WhatsApp','Instagram','Facebook','Phone Call','Walk-in'];
-  const LEAD_STATUSES = ['New Lead','Contacted','No Response','Interested','Started','Not Converting'];
+  const LEAD_STATUSES = ['New Lead','Contacted','No Response','Interested','Started','Not Converting','Closed'];
   function normalizePhone(v){let d=String(v||'').replace(/\D/g,''); if(d.length===10)d='91'+d; return d;}
   function validateLead(lead){
     const errors=[]; const name=String(lead?.full_name||'').trim(); const phone=normalizePhone(lead?.phone);
@@ -83,6 +83,10 @@
       return {full_name:get(idx.full_name),phone:get(idx.phone),email:get(idx.email),source:src,interest:get(idx.interest),notes:get(idx.notes)};})
       .filter(l=>l.full_name&&normalizePhone(l.phone).length>=10);
   }
+  const SHEET_INTAKE_URL='https://script.google.com/macros/s/AKfycbwdVLoLbw0gv4jgnSVtPAIWGbLFLdcqvFecTxuFgitXIioMNdWrZO04s21Seg5sKk-Y/exec';
+  function isTestLead(l){return /\btest\b|do not contact|please delete/i.test([l?.full_name,l?.name,l?.notes,l?.message,l?.interest].join(' '))||/yashwanthbasanapally@gmail\.com/i.test(l?.email||'');}
+  function sheetLeadPayload(l){return{leadType:'Management - '+(l.source||'Lead'),name:l.full_name||l.name||'',phone:l.phone||'',email:l.email||'',destination:'',level:l.interest||'',intake:'',message:[l.notes,l.follow_up_date?'Follow up: '+l.follow_up_date:''].filter(Boolean).join(' '),source:l.source||'Website',status:l.status||'New Lead',website:''};}
+  function sheetRowToLead(row,externalId){const test=isTestLead(row);return{full_name:String(row.full_name||row.name||'Lead').trim(),phone:normalizePhone(row.phone),email:normalizeEmail(row.email)||null,source:LEAD_SOURCES.includes(row.source)?row.source:'Website',interest:String(row.interest||'').trim()||null,notes:[test?'TEST / self-test imported from Sheet':'Imported from Sheet',row.notes||row.message||''].filter(Boolean).join(' — '),status:test?'Closed':(LEAD_STATUSES.includes(row.status)?row.status:'New Lead'),created_by:'sheet-import',external_id:externalId||null,created_at:row.created_at||undefined};}
   function whatsappLink(phone){const n=normalizePhone(phone);return n?`https://wa.me/${n}`:'';}
   const TABS = ['leads','students','documents','reports','access'];
   const TAB_HELP = {
@@ -254,6 +258,6 @@
     notificationPayload,
     emailOutboxPayload,
     LEAD_SOURCES, LEAD_STATUSES, normalizePhone, validateLead, leadPayload,
-    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink, TABS, TAB_HELP, buildReports, documentQueue
+    isDuplicateLead, filterLeads, parseLeadCsv, whatsappLink, SHEET_INTAKE_URL, isTestLead, sheetLeadPayload, sheetRowToLead, TABS, TAB_HELP, buildReports, documentQueue
   };
 });

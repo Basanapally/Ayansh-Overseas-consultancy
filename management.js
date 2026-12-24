@@ -508,7 +508,7 @@ function renderLeads() {
     const statusOptions = Logic.LEAD_STATUSES.map((st) =>
       `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('');
     return `<div class="student ${overdue ? 'lead-overdue' : ''}">
-      <div class="student-name">${esc(l.full_name)} <span class="pill pill-gold">${esc(l.source)}</span>${overdue ? '<span class="pill pill-red">Follow up today</span>' : ''}</div>
+      <div class="student-name">${esc(l.full_name)} <span class="pill pill-gold">${esc(l.source)}</span>${Logic.isTestLead(l)?'<span class="pill pill-red">TEST</span>':''}${overdue ? '<span class="pill pill-red">Follow up today</span>' : ''}</div>
       <div class="muted small">${esc(l.phone)}${l.email ? ` • ${esc(l.email)}` : ''} • ${esc(formatDate(l.created_at))}</div>
       <div>${esc([l.interest, l.notes].filter(Boolean).join(' — '))}</div>
       <div class="doc-actions">
@@ -526,6 +526,9 @@ function renderLeads() {
     } catch (e) { message('leadMessage', friendlyError(e), 'error'); }
   }));
 }
+async function syncLeadToSheet(lead){
+  try{await fetch(Logic.SHEET_INTAKE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams(Logic.sheetLeadPayload(lead))});return true;}catch{return false;}
+}
 async function addLead(event) {
   event.preventDefault();
   const input = { full_name: $('leadName').value, phone: $('leadPhone').value, source: $('leadSource').value,
@@ -538,8 +541,9 @@ async function addLead(event) {
   try {
     await api('/rest/v1/leads', { method: 'POST', headers: { Prefer: 'return=minimal' },
       body: JSON.stringify(Logic.leadPayload(input, sessionEmail())) });
+    const synced=await syncLeadToSheet(Logic.leadPayload(input,sessionEmail()));
     event.target.reset(); initLeadControls();
-    message('leadMessage', 'Lead added. Follow up from the list below.', 'ok');
+    message('leadMessage', synced?'Lead added to Management + Sheet. Follow up below.':'Lead added to Management. Sheet sync failed, check connection.', synced?'ok':'error');
     await loadLeads();
   } catch (e) { message('leadMessage', `Lead not saved — run supabase/aoc-leads.sql first. ${friendlyError(e)}`, 'error'); }
 }
@@ -550,8 +554,9 @@ async function importLeads() {
   try {
     await api('/rest/v1/leads', { method: 'POST', headers: { Prefer: 'return=minimal' },
       body: JSON.stringify(rows.map((r) => Logic.leadPayload(r, sessionEmail()))) });
+    for(const r of rows) await syncLeadToSheet(Logic.leadPayload(r,sessionEmail()));
     $('leadCsv').value = '';
-    message('leadMessage', `${rows.length} lead(s) imported. Duplicates were skipped.`, 'ok');
+    message('leadMessage', `${rows.length} lead(s) imported to Management + Sheet. Duplicates skipped.`, 'ok');
     await loadLeads();
   } catch (e) { message('leadMessage', friendlyError(e), 'error'); }
 }

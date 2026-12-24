@@ -51,7 +51,7 @@ const AOC_INTAKE_URL = "https://script.google.com/macros/s/AKfycbwdVLoLbw0gv4jgn
         name: payload.name, phone: payload.phone, email: payload.email,
         source: "Website",
         interest: [leadType, payload.destination, payload.level, payload.intake].filter(Boolean).join(" - "),
-        notes: payload.message || ""
+        notes: payload.message || "", sheet_saved: true
       })
     }).catch(err => console.error("Ayansh dashboard lead save failed:", err));
   }
