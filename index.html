@@ -75,25 +75,29 @@
     }
 
     header {
-      background: var(--navy);
+      background: linear-gradient(90deg, #0a142b, var(--navy) 55%, #16264a);
       color: white;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      border-bottom: 1px solid rgba(198,165,104,.55);
+      box-shadow: 0 10px 30px rgba(10,20,43,.28);
     }
     .nav {
-      min-height: 82px;
+      width: min(1320px, 96%);
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 25px;
+      gap: clamp(14px, 2vw, 30px);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 220px;
+      gap: 11px;
+      flex: 0 0 auto;
+      min-width: 0;
+      white-space: nowrap;
     }
     .brand-mark {
       width: 53px;
@@ -125,18 +129,54 @@
     }
     .nav-links {
       display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
       align-items: center;
-      gap: 23px;
-      font-size: 14px;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: clamp(2px, .55vw, 8px);
+      font-size: clamp(12.5px, .95vw, 14px);
+      font-weight: 600;
+      letter-spacing: .01em;
+      white-space: nowrap;
     }
-    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a {
+      flex: 0 0 auto;
+      padding: 9px clamp(6px, .75vw, 11px);
+      border-radius: 999px;
+      line-height: 1;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold-light);
+      background: rgba(198,165,104,.14);
+      outline: none;
+    }
+    .nav-links a.nav-cta {
+      margin-left: clamp(4px, .8vw, 12px);
+      padding: 11px 18px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #17213a;
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: 0 8px 20px rgba(198,165,104,.28);
+    }
+    .nav-links a.nav-cta:hover,
+    .nav-links a.nav-cta:focus-visible {
+      background: linear-gradient(135deg, #f2e2ba, var(--gold-light));
+      color: #101d3b;
+      transform: translateY(-1px);
+    }
     .menu-toggle {
       display: none;
-      background: transparent;
-      border: 1px solid #64708a;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(198,165,104,.75);
       color: white;
-      padding: 8px 12px;
-      border-radius: 5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -514,28 +554,57 @@
       box-shadow: 0 5px 20px rgba(0,0,0,.2);
     }
 
-    @media(max-width: 850px) {
+    @media(max-width: 1180px) {
+      .nav { min-height: 72px; }
       .nav-links {
         display: none;
         position: absolute;
-        top: 82px;
-        left: 0;
-        right: 0;
-        background: var(--navy);
-        padding: 20px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 17px;
+        top: calc(100% + 8px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: calc(100dvh - 96px);
+        overflow-y: auto;
+        background: linear-gradient(160deg, #16264a, #0a142b);
+        border: 1px solid rgba(198,165,104,.55);
+        border-radius: 18px;
+        box-shadow: 0 24px 50px rgba(10,20,43,.42);
+        padding: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        font-size: 14px;
       }
-      .nav-links.open { display: flex; }
+      .nav-links.open { display: grid; }
+      .nav-links a {
+        min-width: 0;
+        padding: 13px 12px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 12px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .nav-links a.nav-cta {
+        grid-column: 1 / -1;
+        margin-left: 0;
+        padding: 14px 18px;
+      }
       .menu-toggle { display: block; }
+    }
+    @media(max-width: 850px) {
       .destinations, .services-grid { grid-template-columns: repeat(2, 1fr); }
       .about-grid, .contact-grid, .director-card { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media(max-width: 560px) {
       .topbar-inner { justify-content: center; text-align: center; }
+      .nav { gap: 10px; }
+      .brand { gap: 8px; }
+      .brand-logo { width: 45px; height: 45px; }
       .brand-name { font-size: 14px; }
+      .brand-name small { letter-spacing: 1.2px; }
+      .menu-toggle { padding: 8px 11px; }
       .brand-mark { width: 45px; height: 45px; }
       .hero { padding: 80px 0; }
       .hero p { font-size: 15px; }
@@ -586,15 +655,17 @@
 
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰ Menu</button>
 
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#home">Home</a>
-        <a href="#about">About Us</a>
+        <a href="#about" aria-label="About Us">About</a>
         <a href="#director">Director</a>
         <a href="#destinations">Destinations</a>
         <a href="#services">Services</a>
-        <a href="#process">Our Process</a>
-        <a href="#faq">FAQs</a> <a href="masters-in-uk.html">Master's in UK</a> <a href="/uk-visa/enquire/">UK Dependent &amp; Visit Visa</a>
-        <a href="#contact" class="btn">Contact Us</a>
+        <a href="#process" aria-label="Our Process">Process</a>
+        <a href="#faq">FAQs</a>
+        <a href="masters-in-uk.html" aria-label="Master's in UK">UK Master's</a>
+        <a href="/uk-visa/enquire/" aria-label="UK Dependent and Visit Visa">UK Visa</a>
+        <a href="#contact" class="nav-cta" aria-label="Contact Us">Contact</a>
       </nav>
     </div>
   </header>
