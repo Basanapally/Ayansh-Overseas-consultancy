@@ -44,16 +44,23 @@ const AOC_INTAKE_URL = "https://script.google.com/macros/s/AKfycbwdVLoLbw0gv4jgn
       body: new URLSearchParams(payload)
     }).catch(err => console.error("Ayansh lead save failed:", err));
     // Same website lead into the ONE Management dashboard (Supabase leads table).
+    // keepalive: form handler opens WhatsApp straight after submit; without
+    // it the browser can cancel this fetch. sheet_saved:true = Sheet copy
+    // above already saved, webhook must not mirror a duplicate Sheet row.
+    const externalId = "website-" + (window.crypto && crypto.randomUUID
+      ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
     fetch(AOC_LEADS_WEBHOOK_URL, {
       method: "POST",
+      keepalive: true,
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
         name: payload.name, phone: payload.phone, email: payload.email,
-        source: "Website",
+        source: "Website", external_id: externalId,
         interest: [leadType, payload.destination, payload.level, payload.intake].filter(Boolean).join(" - "),
         notes: payload.message || "", sheet_saved: true
       })
-    }).catch(err => console.error("Ayansh dashboard lead save failed:", err));
+    }).then(r => { if (!r.ok) console.error("Ayansh dashboard lead save failed:", r.status); })
+      .catch(err => console.error("Ayansh dashboard lead save failed:", err));
   }
 
   const assessment = document.getElementById("assessmentForm");
