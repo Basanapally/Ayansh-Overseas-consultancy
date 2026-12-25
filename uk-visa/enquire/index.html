@@ -190,7 +190,7 @@ footer{background:#0b152c;color:#dbe3f2;padding:28px 0;font-size:14px}
     }
     if (button) { button.disabled = true; button.textContent = "Sending..."; }
     if (status) { status.textContent = "Saving your details..."; status.className = "hero-form-status"; }
-    fetch("https://bfgeicjxvgstiuvsvqlo.supabase.co/functions/v1/aoc-lead-webhook",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:payload.name,phone:payload.phone,email:payload.email||"",source:"Website",interest:"UK Visa - "+visaType,notes:payload.message||"",sheet_saved:true})}).catch(function(){});
+    fetch("https://bfgeicjxvgstiuvsvqlo.supabase.co/functions/v1/aoc-lead-webhook",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({name:payload.name,phone:payload.phone,email:payload.email||"",source:"Website",external_id:"website-"+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)),interest:"UK Visa - "+visaType,notes:payload.message||"",sheet_saved:true})}).catch(function(){});
     fetch(AOC_INTAKE_URL, {
       method: "POST",
       mode: "no-cors",
