@@ -69,9 +69,21 @@ const AOC_INTAKE_URL = "https://script.google.com/macros/s/AKfycbwdVLoLbw0gv4jgn
   }, true);
 
   const masters = document.getElementById("mastersHeroForm");
-  if (masters) masters.addEventListener("submit", function () {
+  if (masters) masters.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    if (fd.get("companyWebsite")) return; // honeypot
     sendLead(this, "Masters Landing Hero");
-  }, true);
+    const s = document.getElementById("mastersHeroStatus");
+    if (s) { s.textContent = "Thank you! Your details are saved. Our team will contact you on WhatsApp."; s.className = "hero-form-status success"; }
+    const btn = this.querySelector("button[type=submit]");
+    if (btn) { btn.disabled = true; btn.textContent = "Saved ✓"; }
+    this.reset();
+  });
+
+  // Masters page fallback checks this flag; without it every submit showed
+  // "Sorry, the form could not load" even though the script had loaded.
+  window.__ayanshLeadIntegrationReady = true;
 
   const contact = document.getElementById("contactForm");
   if (contact) contact.addEventListener("submit", function () {
