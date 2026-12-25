@@ -1012,8 +1012,16 @@
           <h2>What Students Say About Ayansh</h2>
           <p><strong>★★★★★ 5.0</strong> from 6 Google reviews</p>
         </div>
-        <article style="max-width:760px;margin:0 auto 24px;padding:22px;border:1px solid #e5d3a3;border-radius:16px;background:#fff;text-align:center;box-shadow:0 8px 24px rgba(16,29,59,.08)"><div aria-label="5 star review" style="color:#c99a2e;font-size:22px">★★★★★</div><blockquote style="margin:10px 0;font-size:18px;line-height:1.6">“Very good experience...”</blockquote><strong>Swathi Vorsu</strong><div style="color:#666;margin-top:4px">Newest Google review</div></article>
-        <div id="featurable-8e139734-e7e1-4633-b08d-1718da83547f" data-featurable-async ></div><script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>
+        <style>.ayansh-review-slider{overflow:hidden;max-width:900px;margin:0 auto}.ayansh-review-track{display:flex;transition:transform .6s ease}.ayansh-review-slide{min-width:100%;box-sizing:border-box;padding:6px}.ayansh-review-card{max-width:760px;margin:0 auto;padding:28px 22px;border:1px solid #e5d3a3;border-radius:16px;background:#fff;text-align:center;box-shadow:0 8px 24px rgba(16,29,59,.08)}.ayansh-review-dots{text-align:center;margin-top:14px}.ayansh-review-dot{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:#cbd5e1;cursor:pointer}.ayansh-review-dot.active{background:#c99a2e}</style>
+        <div class="ayansh-review-slider" aria-label="Google reviews slideshow">
+          <div class="ayansh-review-track" id="ayanshReviewTrack">
+            <div class="ayansh-review-slide"><article class="ayansh-review-card"><div aria-label="5 star review" style="color:#c99a2e;font-size:22px">★★★★★</div><blockquote style="margin:12px 0;font-size:18px;line-height:1.6">“Very good experience with this consultancy. Friendly staff, excellent support, and smooth service. Thank you Ayansh overseas consultancy”</blockquote><strong>Swathi Vorsu</strong><div style="color:#666;margin-top:4px">Google review</div></article></div>
+            <div class="ayansh-review-slide"><div id="featurable-8e139734-e7e1-4633-b08d-1718da83547f" data-featurable-async></div></div>
+          </div>
+        </div>
+        <div class="ayansh-review-dots" id="ayanshReviewDots"></div>
+        <script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>
+        <script>(function(){var track=document.getElementById('ayanshReviewTrack');if(!track)return;var slides=track.children.length;var dots=document.getElementById('ayanshReviewDots');var i=0;function show(n){i=(n+slides)%slides;track.style.transform='translateX(-'+(i*100)+'%)';for(var j=0;j<dots.children.length;j++){dots.children[j].className='ayansh-review-dot'+(j===i?' active':'');}}for(var k=0;k<slides;k++){(function(n){var b=document.createElement('button');b.className='ayansh-review-dot';b.setAttribute('aria-label','Show Google reviews '+(n+1));b.onclick=function(){show(n);};dots.appendChild(b);})(k);}show(0);setInterval(function(){show(i+1);},6000);})();</script>
         <p style="text-align:center;margin-top:18px"><a class="btn" href="https://share.google/BwwNiHG9WvfDaJ9M7" target="_blank" rel="noopener">Read / Write a Google Review</a></p>
       </div>
     </section>
